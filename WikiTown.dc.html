@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="./wikitown-data.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#7fcbd3}
+a{color:#a3401f}a:hover{color:#7c2d18}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="height:100vh;display:flex;flex-direction:column;font-family:'Nunito',system-ui,sans-serif;color:#4b3a2e;background:#7fcbd3;overflow:hidden">
+  <header style="flex:none;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#fff6e0;border-bottom:3px solid #ecd9a8;z-index:3">
+    <div style="display:flex;align-items:center;gap:10px;margin-right:auto">
+      <div style="width:26px;height:30px;background:#f08a6b;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></div>
+      <h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1;letter-spacing:.2px">WikiTown</h1>
+    </div>
+    <button onClick="{{ surprise }}" style="font:800 15px 'Nunito',sans-serif;color:#4b3a2e;background:#f6b93b;border:2px solid #4b3a2e;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 #4b3a2e" style-hover="background:#ffca55" style-active="transform:translateY(2px);box-shadow:0 1px 0 #4b3a2e">Surprise me</button>
+    <button onClick="{{ openAbout }}" style="font:700 15px 'Nunito',sans-serif;color:#a3401f;background:none;border:none;padding:10px 6px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px" style-hover="color:#7c2d18">About</button>
+  </header>
+
+  <main style="flex:1;min-height:0;display:flex;position:relative">
+    <div style="flex:1;min-width:0;position:relative">
+      {{ map }}
+      <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px 'Nunito',sans-serif;color:#2f6a72">Unfolding the map…</div>
+      </sc-if>
+      <div aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">{{ announce }}</div>
+    </div>
+
+    <aside ref="{{ asideRef }}" aria-label="Place details" style="{{ sideStyle }}">
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <div style="width:44px;height:5px;border-radius:3px;background:#dcc48c;margin:8px auto 0"></div>
+      </sc-if>
+      <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:22px 24px 28px">
+          <h2 style="margin:0 0 6px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:28px;line-height:1.1">Pick a place</h2>
+          <p style="margin:0;font-size:16px;line-height:1.5;color:#6b5646;text-wrap:pretty">Every tile is a doorway into Wikipedia. Click a building and see where it leads.</p>
+          <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:26px;display:flex;flex-direction:column;gap:10px">
+              <div style="font:800 12px 'Nunito',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#8a715c">Districts</div>
+              <sc-for list="{{ districts }}" as="d" hint-placeholder-count="6">
+                <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px">
+                  <span style="width:16px;height:18px;flex:none;background:{{ d.color }};clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></span>
+                  <span>{{ d.name }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:26px;display:flex;flex-direction:column;gap:10px">
+              <div style="font:800 12px 'Nunito',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#8a715c">Wander by keyboard</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:#6b5646">
+                <span style="display:flex;align-items:center;gap:6px"><kbd style="font:700 13px 'Nunito',sans-serif;background:#fff;border:2px solid #dcc48c;border-radius:7px;padding:2px 7px">← ↑ ↓ →</kbd>move</span>
+                <span style="display:flex;align-items:center;gap:6px"><kbd style="font:700 13px 'Nunito',sans-serif;background:#fff;border:2px solid #dcc48c;border-radius:7px;padding:2px 7px">Enter</kbd>visit</span>
+                <span style="display:flex;align-items:center;gap:6px"><kbd style="font:700 13px 'Nunito',sans-serif;background:#fff;border:2px solid #dcc48c;border-radius:7px;padding:2px 7px">Esc</kbd>back to map</span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showPanel }}" hint-placeholder-val="{{ false }}">
+        <div ref="{{ panelRef }}" style="padding:16px 20px 28px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <span style="display:inline-flex;align-items:center;gap:8px;font:800 12px 'Nunito',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#4b3a2e;background:{{ sel.color }};border-radius:999px;padding:5px 12px">{{ sel.district }}</span>
+            <button onClick="{{ deselect }}" aria-label="Close and return to map" style="width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #dcc48c;background:#fff;color:#4b3a2e;font:800 18px 'Nunito',sans-serif;cursor:pointer" style-hover="background:#ffeec2">✕</button>
+          </div>
+          <h2 style="margin:8px 0 4px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:34px;line-height:1.05">{{ sel.label }}</h2>
+          <p style="margin:0 0 18px;font-size:16px;line-height:1.5;color:#6b5646;text-wrap:pretty">{{ sel.blurb }}</p>
+
+          <sc-if value="{{ hasArticles }}" hint-placeholder-val="{{ true }}">
+            <div style="font:800 12px 'Nunito',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#8a715c;margin-bottom:6px">{{ sel.count }} articles to wander into</div>
+            <ul style="list-style:none;margin:0 -10px;padding:0;display:flex;flex-direction:column;gap:2px">
+              <sc-for list="{{ articles }}" as="a" hint-placeholder-count="10">
+                <li><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer" style="display:block;padding:9px 10px;border-radius:12px;text-decoration:none" style-hover="background:#ffeec2" style-focus="background:#ffeec2;outline:3px solid #f6b93b">
+                  <span style="display:block;font-weight:800;font-size:16px;line-height:1.3">{{ a.title }} <span aria-hidden="true">↗</span></span>
+                  <span style="display:block;font-size:14px;line-height:1.45;color:#6b5646">{{ a.sum }}</span>
+                </a></li>
+              </sc-for>
+            </ul>
+          </sc-if>
+
+          <sc-if value="{{ isPlaceholder }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ sel.mainUrl }}" target="_blank" rel="noopener noreferrer" style="display:block;padding:10px 12px;border-radius:12px;background:#fff;border:2px solid #ecd9a8;text-decoration:none;margin-bottom:14px" style-hover="background:#ffeec2">
+              <span style="display:block;font-weight:800;font-size:16px">Start here: {{ sel.wiki }} <span aria-hidden="true">↗</span></span>
+              <span style="display:block;font-size:14px;color:#6b5646">The main Wikipedia article for this place.</span>
+            </a>
+            <div style="font:800 12px 'Nunito',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#8a715c;margin-bottom:8px">Reading list still being written</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ slots }}" as="s" hint-placeholder-count="8">
+                <div style="padding:10px 12px;border-radius:12px;border:2px dashed #dcc48c;font:12px ui-monospace,Menlo,monospace;color:#8a715c">article slot {{ s.n }}</div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <a href="{{ sel.catUrl }}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:18px;font-weight:700;font-size:14px">Browse Category:{{ sel.category }} on Wikipedia ↗</a>
+        </div>
+      </sc-if>
+    </aside>
+
+    <sc-if value="{{ about }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeAbout }}" style="position:absolute;inset:0;z-index:5;background:rgba(75,58,46,.45);display:flex;align-items:center;justify-content:center;padding:20px">
+        <div role="dialog" aria-modal="true" aria-label="About WikiTown" onClick="{{ stop }}" style="max-width:440px;background:#fff6e0;border:3px solid #4b3a2e;border-radius:22px;padding:24px 26px;box-shadow:0 6px 0 #4b3a2e">
+          <h2 style="margin:0 0 8px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:28px;line-height:1.1">About WikiTown</h2>
+          <p style="margin:0 0 10px;font-size:16px;line-height:1.55;text-wrap:pretty">WikiTown is a small illustrated town for exploring Wikipedia without a search box. Wander, pick a place that looks interesting, and follow the reading list wherever it goes.</p>
+          <p style="margin:0 0 18px;font-size:14px;line-height:1.55;color:#6b5646;text-wrap:pretty">Article text belongs to Wikipedia contributors and is available under CC BY-SA 4.0. WikiTown uses no cookies, accounts or analytics.</p>
+          <button onClick="{{ closeAbout }}" style="font:800 15px 'Nunito',sans-serif;color:#4b3a2e;background:#f6b93b;border:2px solid #4b3a2e;border-radius:999px;padding:9px 20px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 #4b3a2e" style-hover="background:#ffca55">Back to town</button>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="flex:none;padding:7px 16px;background:#fff6e0;border-top:3px solid #ecd9a8;font-size:12.5px;color:#6b5646;text-align:center;z-index:3">Content from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. No tracking, no cookies.</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;idleMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;selectZoom&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.25,&quot;min&quot;:1,&quot;max&quot;:1.6,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Selection&quot;},&quot;dimStrength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.85,&quot;min&quot;:0.3,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Selection&quot;}}">
+class Component extends DCLogic {
+  state = { ready: false, sel: null, about: false, narrow: false, announce: '' };
+  svgRef = React.createRef(); asideRef = React.createRef(); panelRef = React.createRef();
+  view = { fx: 0, fy: 0, s: 1, inset: 0 }; size = { w: 800, h: 600 }; idle = []; base = 1; PEEK = 104;
+
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 760px)');
+    this.rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => this.setState({ narrow: this.mq.matches }, () => this.refit());
+    this.onResize = () => this.refit();
+    this.onKey = e => { if (e.key !== 'Escape') return; if (this.state.about) this.setState({ about: false }); else if (this.state.sel) this.select(null); };
+    this.mq.addEventListener('change', this.onMq);
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('keydown', this.onKey);
+    this.setState({ narrow: this.mq.matches });
+    const wait = () => { if (window.gsap && window.WIKITOWN) this.setState({ ready: true }, () => requestAnimationFrame(() => this.boot())); else this.t = setTimeout(wait, 50); };
+    wait();
+  }
+  componentWillUnmount() {
+    clearTimeout(this.t);
+    this.mq.removeEventListener('change', this.onMq);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('keydown', this.onKey);
+    this.idle.forEach(t => t.kill());
+  }
+  componentDidUpdate() {
+    const sel = this.state.sel;
+    if (sel !== this._prevSel) {
+      this._prevSel = sel;
+      if (sel && this.panelRef.current && window.gsap) {
+        const n = this.state.narrow;
+        gsap.fromTo(this.panelRef.current, { opacity: 0, x: n ? 0 : 28, y: n ? 18 : 0 }, { opacity: 1, x: 0, y: 0, duration: this.D(.45), ease: 'power3.out' });
+        if (this.asideRef.current) this.asideRef.current.scrollTop = 0;
+      }
+    }
+    const im = this.props.idleMotion ?? true;
+    if (im !== this._prevIdle) { this._prevIdle = im; this.idle.forEach(t => this.idleOn() ? t.play() : t.pause()); }
+  }
+  D(d) { return this.rm && this.rm.matches ? 0 : d; }
+  idleOn() { return (this.props.idleMotion ?? true) && !(this.rm && this.rm.matches); }
+
+  buildMap() {
+    const W = window.WIKITOWN, h = React.createElement, Z = W.SIZE;
+    const hex = r => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 180 * (30 + 60 * i); return (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }).join(' ');
+    this.pos = {}; this.byId = {}; this.nb = {};
+    const at = {};
+    W.TILES.forEach(t => { this.pos[t.id] = { x: Z * Math.sqrt(3) * (t.q + t.r / 2), y: Z * 1.5 * t.r }; this.byId[t.id] = t; at[t.q + ',' + t.r] = t.id; });
+    W.TILES.forEach(t => { this.nb[t.id] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]].map(([a, b]) => at[(t.q + a) + ',' + (t.r + b)]).filter(Boolean); });
+    const xs = W.TILES.map(t => this.pos[t.id].x), ys = W.TILES.map(t => this.pos[t.id].y);
+    this.bounds = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+    this.c0 = { x: (this.bounds.x0 + this.bounds.x1) / 2, y: (this.bounds.y0 + this.bounds.y1) / 2 };
+    const tr = id => `translate(${this.pos[id].x.toFixed(1)} ${this.pos[id].y.toFixed(1)})`;
+    const shore = W.TILES.map(t => h('polygon', { key: t.id, points: hex(70), transform: tr(t.id), fill: '#f6e7b8', stroke: '#f6e7b8', strokeWidth: 10, strokeLinejoin: 'round' }));
+    const foam = W.TILES.map(t => h('polygon', { key: t.id, points: hex(70), transform: tr(t.id), fill: '#b4e4e6', stroke: '#b4e4e6', strokeWidth: 26, strokeLinejoin: 'round' }));
+    const tiles = W.TILES.map(t => {
+      const d = W.DISTRICTS[t.district];
+      return h('g', { key: t.id, 'data-tile': t.id, transform: tr(t.id), style: { cursor: 'pointer', filter: 'saturate(1)' }, onPointerEnter: () => this.hover(t.id, true), onPointerLeave: () => this.hover(t.id, false) },
+        h('g', { opacity: 0, transform: 'scale(0)' },
+          h('polygon', { points: hex(58), fill: d.ground, stroke: d.edge, strokeWidth: 3, strokeLinejoin: 'round' }),
+          h('polygon', { points: hex(50), fill: '#fff', opacity: .16 }),
+          h('g', { clipPath: 'url(#wt-hex)', dangerouslySetInnerHTML: { __html: W.ART[t.art] || '' } })));
+    });
+    const labels = W.TILES.map(t => {
+      const w = t.label.length * 7.6 + 22, p = this.pos[t.id];
+      return h('g', { key: t.id, 'data-label': t.id, transform: `translate(${p.x.toFixed(1)} ${(p.y - 70).toFixed(1)})`, opacity: 0 },
+        h('rect', { x: -w / 2, y: -14, width: w, height: 26, rx: 13, fill: '#4b3a2e' }),
+        h('text', { y: 4, textAnchor: 'middle', fill: '#fff8e7', fontSize: 13.5, fontWeight: 800, fontFamily: "'Nunito',sans-serif" }, t.label));
+    });
+    return h('svg', {
+      ref: this.svgRef, width: '100%', height: '100%', tabIndex: 0, role: 'application',
+      'aria-label': 'Town map. Use arrow keys to move between places, Enter to visit, Escape to return.',
+      style: { display: 'block', position: 'absolute', inset: 0, touchAction: 'none', cursor: 'grab', outline: 'none', userSelect: 'none' },
+      onPointerDown: this.down, onPointerMove: this.moveP, onPointerUp: this.up, onPointerCancel: this.up,
+      onKeyDown: this.mapKey, onFocus: this.mapFocus, onBlur: () => this.hideRing(),
+    },
+      h('defs', null,
+        h('clipPath', { id: 'wt-hex' }, h('polygon', { points: hex(56) })),
+        h('pattern', { id: 'wt-sea', width: 96, height: 56, patternUnits: 'userSpaceOnUse' },
+          h('rect', { width: 96, height: 56, fill: '#7fcbd3' }),
+          h('path', { d: 'M10 16q6-6 12 0t12 0M58 44q6-6 12 0t12 0', fill: 'none', stroke: '#a3dde1', strokeWidth: 2, strokeLinecap: 'round' }))),
+      h('rect', { width: '100%', height: '100%', fill: 'url(#wt-sea)' }),
+      h('g', { 'data-world': '' },
+        h('g', null, foam), h('g', null, shore),
+        h('g', { 'data-tiles': '' }, tiles),
+        h('polygon', { 'data-ring': '', points: hex(63), fill: 'none', stroke: '#4b3a2e', strokeWidth: 5, strokeLinejoin: 'round', strokeDasharray: '10 7', opacity: 0, pointerEvents: 'none' }),
+        h('g', { pointerEvents: 'none' }, labels)));
+  }
+
+  boot() {
+    const svg = this.svgRef.current, W = window.WIKITOWN, g = window.gsap;
+    if (!svg) return;
+    this.world = svg.querySelector('[data-world]'); this.ring = svg.querySelector('[data-ring]'); this.tilesG = svg.querySelector('[data-tiles]');
+    this.el = {};
+    W.TILES.forEach(t => { const o = svg.querySelector(`[data-tile="${t.id}"]`); this.el[t.id] = { o, i: o.firstChild, l: svg.querySelector(`[data-label="${t.id}"]`), k: { v: 0 } }; });
+    this.measure(); Object.assign(this.view, this.home()); this.apply();
+    W.TILES.forEach(t => {
+      const E = this.el[t.id], P = this.pos[t.id], dl = this.D(.15 + Math.hypot(P.x - this.c0.x, P.y - this.c0.y) / 700);
+      g.to(E.k, { v: 1, duration: this.D(.7), delay: dl, ease: 'back.out(1.7)', onUpdate: () => this.setK(t.id) });
+      g.to(E.i, { opacity: 1, duration: this.D(.3), delay: dl });
+    });
+    if (this.asideRef.current) g.from(this.asideRef.current, { opacity: 0, [this.state.narrow ? 'y' : 'x']: 48, duration: this.D(.6), delay: this.D(.35), ease: 'power3.out', clearProps: 'transform,opacity' });
+    const R = Math.random, add = t => this.idle.push(t);
+    svg.querySelectorAll('[data-anim]').forEach(n => {
+      const k = n.getAttribute('data-anim'), y = { yoyo: true, repeat: -1, ease: 'sine.inOut' };
+      if (k === 'smoke') Array.from(n.children).forEach((c, i) => add(g.fromTo(c, { y: 3, opacity: .95, scale: .5, transformOrigin: '50% 50%' }, { y: -14, opacity: 0, scale: 1.4, duration: 2.7, delay: i * .9, ease: 'none', repeat: -1 })));
+      else if (k === 'bob') add(g.to(n, { y: 1.6, rotation: 2.5, transformOrigin: '50% 100%', duration: 1.4 + R(), ...y }));
+      else if (k === 'spin') add(g.fromTo(n, { rotation: 20 }, { rotation: 380, transformOrigin: '50% 50%', duration: 11, repeat: -1, ease: 'none' }));
+      else if (k === 'twinkle') add(g.to(n, { opacity: .25, duration: .7 + R(), ...y }));
+      else if (k === 'sway') add(g.to(n, { scaleX: .7, transformOrigin: '0% 50%', duration: .8 + R() * .4, ...y }));
+      else if (k === 'flicker') add(g.to(n, { scaleY: .7, scaleX: .85, transformOrigin: '50% 100%', duration: .25 + R() * .2, ...y }));
+    });
+    if (!this.idleOn()) this.idle.forEach(t => t.pause());
+  }
+
+  measure() {
+    const b = this.svgRef.current.getBoundingClientRect(), n = this.state.narrow;
+    this.size = { w: b.width, h: b.height };
+    this.base = Math.max(.4, Math.min(1.2, b.width / 900, (b.height - (n ? this.PEEK : 0)) / 900));
+  }
+  home() { return { fx: this.c0.x, fy: this.c0.y, s: this.base, inset: this.state.narrow ? this.PEEK : 0 }; }
+  selView(id) { const P = this.pos[id]; return { fx: P.x, fy: P.y, s: Math.max(.85, this.base * (this.props.selectZoom ?? 1.25)), inset: this.mq.matches ? this.size.h * .58 : 0 }; }
+  apply() { const v = this.view, z = this.size; if (this.world) this.world.setAttribute('transform', `translate(${z.w / 2} ${(z.h - v.inset) / 2}) scale(${v.s}) translate(${-v.fx} ${-v.fy})`); }
+  go(to, dur = .75) { gsap.to(this.view, { ...to, duration: this.D(dur), ease: 'power3.inOut', overwrite: true, onUpdate: () => this.apply() }); }
+  refit() { if (!this.world) return; this.measure(); gsap.killTweensOf(this.view); Object.assign(this.view, this.state.sel ? this.selView(this.state.sel) : this.home()); this.apply(); }
+  setK(id) { const E = this.el[id]; E.i.setAttribute('transform', `scale(${E.k.v})`); }
+  scaleTo(id, v) { gsap.to(this.el[id].k, { v, duration: this.D(.45), ease: 'back.out(2)', overwrite: true, onUpdate: () => this.setK(id) }); }
+  showLabel(id, on) { gsap.to(this.el[id].l, { opacity: on ? 1 : 0, duration: this.D(.18), overwrite: true }); }
+
+  select(id) {
+    const prev = this.state.sel;
+    if (id === prev || !this.el) return;
+    const W = window.WIKITOWN, dim = this.props.dimStrength ?? .85, nb = id ? this.nb[id] : [];
+    W.TILES.forEach(t => {
+      const lvl = !id || t.id === id ? 0 : nb.includes(t.id) ? 1 : 2;
+      gsap.to(this.el[t.id].o, { opacity: [1, 1 - .2 * dim, 1 - .62 * dim][lvl], filter: `saturate(${[1, 1 - .5 * dim, 1 - .92 * dim][lvl]})`, duration: this.D(.5), ease: 'power2.out', overwrite: 'auto' });
+    });
+    if (prev) this.scaleTo(prev, 1);
+    if (id) {
+      this.tilesG.appendChild(this.el[id].o); this.scaleTo(id, 1.16);
+      this.focusId = id; this.ax = this.pos[id].x;
+      if (this.kbLabel) this.setFocus(id);
+      this.go(this.selView(id));
+    } else this.go(this.home());
+    this.setState({ sel: id, announce: id ? this.byId[id].label + ' selected. Reading list opened.' : 'Back to the full map.' });
+  }
+  hover(id, on) {
+    if (!this.el || (this.drag && this.drag.moved)) return;
+    if (id !== this.kbLabel) this.showLabel(id, on);
+    if (id !== this.state.sel) this.scaleTo(id, on ? 1.07 : 1);
+  }
+
+  setFocus(id) {
+    if (this.kbLabel && this.kbLabel !== id) this.showLabel(this.kbLabel, false);
+    this.focusId = id; this.kbLabel = id;
+    const P = this.pos[id], v = this.view, z = this.size;
+    this.ring.setAttribute('transform', `translate(${P.x} ${P.y})`); this.ring.setAttribute('opacity', 1);
+    this.showLabel(id, true);
+    const sx = z.w / 2 + (P.x - v.fx) * v.s, sy = (z.h - v.inset) / 2 + (P.y - v.fy) * v.s;
+    if (sx < 70 || sx > z.w - 70 || sy < 80 || sy > z.h - v.inset - 70) this.go({ fx: P.x, fy: P.y }, .5);
+    const t = this.byId[id];
+    this.setState({ announce: t.label + ', ' + window.WIKITOWN.DISTRICTS[t.district].name });
+  }
+  hideRing() { if (!this.ring) return; this.ring.setAttribute('opacity', 0); if (this.kbLabel) this.showLabel(this.kbLabel, false); this.kbLabel = null; }
+  mapFocus = () => { const s = this.svgRef.current; if (this.el && s.matches(':focus-visible')) { const id = this.focusId || 'market'; this.ax = this.pos[id].x; this.setFocus(id); } };
+  mapKey = e => {
+    if (!this.el) return;
+    const dv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], id = this.focusId || 'market';
+    if (dv) {
+      e.preventDefault();
+      if (!this.kbLabel) { this.ax = this.pos[id].x; this.setFocus(id); return; }
+      const P = this.pos[id]; let best = null, bs = .4;
+      this.nb[id].forEach(o => {
+        const Q = this.pos[o], vx = Q.x - P.x, vy = Q.y - P.y, sc = (vx * dv[0] + vy * dv[1]) / Math.hypot(vx, vy);
+        if (best && Math.abs(sc - bs) < .01) { if (Math.abs(Q.x - this.ax) < Math.abs(this.pos[best].x - this.ax)) best = o; }
+        else if (sc > bs) { bs = sc; best = o; }
+      });
+      if (best) { if (dv[0]) this.ax = this.pos[best].x; this.setFocus(best); }
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (!this.kbLabel) this.setFocus(id);
+      this.select(id);
+    }
+  };
+
+  down = e => {
+    if (e.button || !this.el) return;
+    const t = e.target.closest && e.target.closest('[data-tile]');
+    this.drag = { x: e.clientX, y: e.clientY, fx: this.view.fx, fy: this.view.fy, moved: false, tile: t ? t.getAttribute('data-tile') : null };
+    this.hideRing();
+  };
+  moveP = e => {
+    const d = this.drag; if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y, s = this.svgRef.current, b = this.bounds;
+    if (!d.moved && Math.hypot(dx, dy) > 6) { d.moved = true; try { s.setPointerCapture(e.pointerId); } catch (_) {} s.style.cursor = 'grabbing'; gsap.killTweensOf(this.view); }
+    if (d.moved) {
+      this.view.fx = Math.max(b.x0 - 80, Math.min(b.x1 + 80, d.fx - dx / this.view.s));
+      this.view.fy = Math.max(b.y0 - 80, Math.min(b.y1 + 80, d.fy - dy / this.view.s));
+      this.apply();
+    }
+  };
+  up = e => {
+    const d = this.drag; if (!d) return;
+    this.drag = null; this.svgRef.current.style.cursor = 'grab';
+    if (!d.moved && e.type === 'pointerup') this.select(d.tile);
+  };
+
+  renderVals() {
+    const W = window.WIKITOWN, s = this.state, n = s.narrow;
+    if (s.ready && !this.mapEl) this.mapEl = this.buildMap();
+    const url = t => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_'));
+    const t = s.sel && this.byId ? this.byId[s.sel] : null, d = t && W.DISTRICTS[t.district];
+    const articles = t ? (W.ARTICLES[t.id] || []).map(([title, sum]) => ({ title, sum, url: url(title) })) : [];
+    const side = { background: '#fff6e0', boxSizing: 'border-box' };
+    const sideStyle = n
+      ? { ...side, position: 'absolute', left: 0, right: 0, bottom: 0, height: t ? '58%' : this.PEEK + 'px', borderRadius: '22px 22px 0 0', borderTop: '3px solid #ecd9a8', overflowY: t ? 'auto' : 'hidden', transition: 'height .5s cubic-bezier(.2,.8,.2,1)', boxShadow: '0 -8px 24px rgba(75,58,46,.2)', zIndex: 2 }
+      : { ...side, width: 380, flex: 'none', borderLeft: '3px solid #ecd9a8', overflowY: 'auto' };
+    return {
+      map: this.mapEl || null, loading: !s.ready, announce: s.announce, narrow: n, wide: !n, about: s.about,
+      asideRef: this.asideRef, panelRef: this.panelRef, sideStyle,
+      showEmpty: !t, showPanel: !!t, hasArticles: articles.length > 0, isPlaceholder: !!t && !articles.length, articles,
+      sel: t ? { label: t.label, blurb: t.blurb, district: d.name, color: d.ground, category: t.category, wiki: t.wiki, count: articles.length, mainUrl: url(t.wiki), catUrl: url('Category:' + t.category) } : {},
+      slots: Array.from({ length: 8 }, (_, i) => ({ n: String(i + 1).padStart(2, '0') })),
+      districts: W ? Object.values(W.DISTRICTS).map(x => ({ name: x.name, color: x.ground })) : [],
+      surprise: () => { if (!this.el) return; const ids = W.TILES.map(x => x.id).filter(x => x !== s.sel); this.select(ids[Math.floor(Math.random() * ids.length)]); },
+      deselect: () => this.select(null),
+      openAbout: () => this.setState({ about: true }), closeAbout: () => this.setState({ about: false }), stop: e => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

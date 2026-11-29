@@ -1,0 +1,309 @@
+import gsap from 'gsap';
+import { DISTRICTS, TILES } from '../data/tiles.js';
+import { DIM_STRENGTH, SELECT_ZOOM, SHEET_OPEN, SHEET_PEEK } from '../config.js';
+import { BOUNDS, BY_ID, CENTER, NEIGHBORS, POS } from './geometry.js';
+import { D, idleMotionOn } from './motion.js';
+
+const DEFAULT_FOCUS = 'market';
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+
+// Drives the town map's SVG directly: camera, selection, hover, dragging and
+// keyboard movement. It works outside React so that panning and tweening never
+// trigger a re-render; React is only told when the selection changes.
+export class MapController {
+  constructor(svg, { narrow, onSelect, onAnnounce }) {
+    this.svg = svg;
+    this.narrow = narrow;
+    this.onSelect = onSelect;
+    this.onAnnounce = onAnnounce;
+
+    this.sel = null;
+    // Camera: the map point at the centre of the view, the zoom, and the
+    // height hidden behind the bottom sheet on narrow screens.
+    this.view = { fx: 0, fy: 0, s: 1, inset: 0 };
+    this.size = { w: 800, h: 600 };
+    this.base = 1;
+    this.idle = [];
+    this.drag = null;
+    this.focusId = null;
+    this.kbLabel = null;
+    this.ax = 0;
+
+    this.world = svg.querySelector('[data-world]');
+    this.ring = svg.querySelector('[data-ring]');
+    this.tilesG = svg.querySelector('[data-tiles]');
+    this.el = {};
+    for (const t of TILES) {
+      const o = svg.querySelector(`[data-tile="${t.id}"]`);
+      this.el[t.id] = {
+        o, // outer group: position, dimming
+        i: o.firstElementChild, // inner group: scale
+        l: svg.querySelector(`[data-label="${t.id}"]`),
+        k: { v: 0 }, // current scale, tweened
+        enter: () => this.hover(t.id, true),
+        leave: () => this.hover(t.id, false),
+      };
+    }
+
+    this.listen(true);
+    this.measure();
+    Object.assign(this.view, this.home());
+    this.apply();
+    this.playIntro();
+    this.startIdle();
+  }
+
+  destroy() {
+    this.listen(false);
+    this.idle.forEach((t) => t.kill());
+    gsap.killTweensOf(this.view);
+    for (const E of Object.values(this.el)) gsap.killTweensOf([E.o, E.i, E.l, E.k]);
+  }
+
+  listen(on) {
+    const f = on ? 'addEventListener' : 'removeEventListener';
+    const s = this.svg;
+    s[f]('pointerdown', this.down);
+    s[f]('pointermove', this.move);
+    s[f]('pointerup', this.up);
+    s[f]('pointercancel', this.up);
+    s[f]('keydown', this.key);
+    s[f]('focus', this.focus);
+    s[f]('blur', this.hideRing);
+    window[f]('resize', this.refit);
+    for (const E of Object.values(this.el)) {
+      E.o[f]('pointerenter', E.enter);
+      E.o[f]('pointerleave', E.leave);
+    }
+  }
+
+  // ---- Intro and idle animation
+
+  playIntro() {
+    for (const t of TILES) {
+      const E = this.el[t.id];
+      const P = POS[t.id];
+      const delay = D(0.15 + Math.hypot(P.x - CENTER.x, P.y - CENTER.y) / 700);
+      gsap.to(E.k, { v: 1, duration: D(0.7), delay, ease: 'back.out(1.7)', onUpdate: () => this.setK(t.id) });
+      gsap.to(E.i, { opacity: 1, duration: D(0.3), delay });
+    }
+  }
+
+  startIdle() {
+    const R = Math.random;
+    const add = (t) => this.idle.push(t);
+    const yoyo = { yoyo: true, repeat: -1, ease: 'sine.inOut' };
+    this.svg.querySelectorAll('[data-anim]').forEach((n) => {
+      const kind = n.getAttribute('data-anim');
+      if (kind === 'smoke') {
+        Array.from(n.children).forEach((c, i) =>
+          add(gsap.fromTo(c,
+            { y: 3, opacity: 0.95, scale: 0.5, transformOrigin: '50% 50%' },
+            { y: -14, opacity: 0, scale: 1.4, duration: 2.7, delay: i * 0.9, ease: 'none', repeat: -1 })));
+      } else if (kind === 'bob') add(gsap.to(n, { y: 1.6, rotation: 2.5, transformOrigin: '50% 100%', duration: 1.4 + R(), ...yoyo }));
+      else if (kind === 'spin') add(gsap.fromTo(n, { rotation: 20 }, { rotation: 380, transformOrigin: '50% 50%', duration: 11, repeat: -1, ease: 'none' }));
+      else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
+      else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
+      else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));
+    });
+    if (!idleMotionOn()) this.idle.forEach((t) => t.pause());
+  }
+
+  // ---- Camera
+
+  measure() {
+    const b = this.svg.getBoundingClientRect();
+    this.size = { w: b.width, h: b.height };
+    this.base = Math.max(0.4, Math.min(1.2, b.width / 900, (b.height - (this.narrow ? SHEET_PEEK : 0)) / 900));
+  }
+
+  home() {
+    return { fx: CENTER.x, fy: CENTER.y, s: this.base, inset: this.narrow ? SHEET_PEEK : 0 };
+  }
+
+  selView(id) {
+    const P = POS[id];
+    return { fx: P.x, fy: P.y, s: Math.max(0.85, this.base * SELECT_ZOOM), inset: this.narrow ? this.size.h * SHEET_OPEN : 0 };
+  }
+
+  apply() {
+    const v = this.view;
+    const z = this.size;
+    this.world.setAttribute('transform', `translate(${z.w / 2} ${(z.h - v.inset) / 2}) scale(${v.s}) translate(${-v.fx} ${-v.fy})`);
+  }
+
+  go(to, duration = 0.75) {
+    gsap.to(this.view, { ...to, duration: D(duration), ease: 'power3.inOut', overwrite: true, onUpdate: () => this.apply() });
+  }
+
+  refit = () => {
+    this.measure();
+    gsap.killTweensOf(this.view);
+    Object.assign(this.view, this.sel ? this.selView(this.sel) : this.home());
+    this.apply();
+  };
+
+  setNarrow(narrow) {
+    if (narrow === this.narrow) return;
+    this.narrow = narrow;
+    this.refit();
+  }
+
+  // ---- Tiles
+
+  setK(id) {
+    const E = this.el[id];
+    E.i.setAttribute('transform', `scale(${E.k.v})`);
+  }
+
+  scaleTo(id, v) {
+    gsap.to(this.el[id].k, { v, duration: D(0.45), ease: 'back.out(2)', overwrite: true, onUpdate: () => this.setK(id) });
+  }
+
+  showLabel(id, on) {
+    gsap.to(this.el[id].l, { opacity: on ? 1 : 0, duration: D(0.18), overwrite: true });
+  }
+
+  // Select a tile by id, or pass null to return to the full map.
+  select(id) {
+    const prev = this.sel;
+    if (id === prev) return;
+    const dim = DIM_STRENGTH;
+    const near = id ? NEIGHBORS[id] : [];
+    for (const t of TILES) {
+      // 0: selected (or nothing selected), 1: adjacent, 2: everything else
+      const level = !id || t.id === id ? 0 : near.includes(t.id) ? 1 : 2;
+      gsap.to(this.el[t.id].o, {
+        opacity: [1, 1 - 0.2 * dim, 1 - 0.62 * dim][level],
+        filter: `saturate(${[1, 1 - 0.5 * dim, 1 - 0.92 * dim][level]})`,
+        duration: D(0.5), ease: 'power2.out', overwrite: 'auto',
+      });
+    }
+    if (prev) this.scaleTo(prev, 1);
+    if (id) {
+      this.tilesG.appendChild(this.el[id].o); // draw on top of its neighbours
+      this.scaleTo(id, 1.16);
+      this.focusId = id;
+      this.ax = POS[id].x;
+      if (this.kbLabel) this.setFocus(id);
+      this.go(this.selView(id));
+    } else {
+      this.go(this.home());
+    }
+    this.sel = id;
+    this.onSelect(id);
+    this.onAnnounce(id ? BY_ID[id].label + ' selected. Reading list opened.' : 'Back to the full map.');
+  }
+
+  hover(id, on) {
+    if (this.drag && this.drag.moved) return;
+    if (id !== this.kbLabel) this.showLabel(id, on);
+    if (id !== this.sel) this.scaleTo(id, on ? 1.07 : 1);
+  }
+
+  // ---- Keyboard
+
+  setFocus(id) {
+    if (this.kbLabel && this.kbLabel !== id) this.showLabel(this.kbLabel, false);
+    this.focusId = id;
+    this.kbLabel = id;
+    const P = POS[id];
+    const v = this.view;
+    const z = this.size;
+    this.ring.setAttribute('transform', `translate(${P.x} ${P.y})`);
+    this.ring.setAttribute('opacity', 1);
+    this.showLabel(id, true);
+    // Pan if the focused tile is off screen or too close to an edge.
+    const sx = z.w / 2 + (P.x - v.fx) * v.s;
+    const sy = (z.h - v.inset) / 2 + (P.y - v.fy) * v.s;
+    if (sx < 70 || sx > z.w - 70 || sy < 80 || sy > z.h - v.inset - 70) this.go({ fx: P.x, fy: P.y }, 0.5);
+    const t = BY_ID[id];
+    this.onAnnounce(t.label + ', ' + DISTRICTS[t.district].name);
+  }
+
+  hideRing = () => {
+    this.ring.setAttribute('opacity', 0);
+    if (this.kbLabel) this.showLabel(this.kbLabel, false);
+    this.kbLabel = null;
+  };
+
+  focus = () => {
+    if (!this.svg.matches(':focus-visible')) return;
+    const id = this.focusId || DEFAULT_FOCUS;
+    this.ax = POS[id].x;
+    this.setFocus(id);
+  };
+
+  key = (e) => {
+    const dir = ARROWS[e.key];
+    const id = this.focusId || DEFAULT_FOCUS;
+    if (dir) {
+      e.preventDefault();
+      if (!this.kbLabel) {
+        this.ax = POS[id].x;
+        this.setFocus(id);
+        return;
+      }
+      // Move to the neighbour that best matches the arrow's direction. `ax`
+      // remembers the column so that going up and down doesn't drift sideways.
+      const P = POS[id];
+      let best = null;
+      let bestScore = 0.4;
+      for (const o of NEIGHBORS[id]) {
+        const Q = POS[o];
+        const vx = Q.x - P.x;
+        const vy = Q.y - P.y;
+        const score = (vx * dir[0] + vy * dir[1]) / Math.hypot(vx, vy);
+        if (best && Math.abs(score - bestScore) < 0.01) {
+          if (Math.abs(Q.x - this.ax) < Math.abs(POS[best].x - this.ax)) best = o;
+        } else if (score > bestScore) {
+          bestScore = score;
+          best = o;
+        }
+      }
+      if (best) {
+        if (dir[0]) this.ax = POS[best].x;
+        this.setFocus(best);
+      }
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (!this.kbLabel) this.setFocus(id);
+      this.select(id);
+    }
+  };
+
+  // ---- Pointer: drag to pan, click to select
+
+  down = (e) => {
+    if (e.button) return;
+    const t = e.target.closest && e.target.closest('[data-tile]');
+    this.drag = { x: e.clientX, y: e.clientY, fx: this.view.fx, fy: this.view.fy, moved: false, tile: t ? t.getAttribute('data-tile') : null };
+    this.hideRing();
+  };
+
+  move = (e) => {
+    const d = this.drag;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) > 6) {
+      d.moved = true;
+      try { this.svg.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
+      this.svg.style.cursor = 'grabbing';
+      gsap.killTweensOf(this.view);
+    }
+    if (d.moved) {
+      this.view.fx = Math.max(BOUNDS.x0 - 80, Math.min(BOUNDS.x1 + 80, d.fx - dx / this.view.s));
+      this.view.fy = Math.max(BOUNDS.y0 - 80, Math.min(BOUNDS.y1 + 80, d.fy - dy / this.view.s));
+      this.apply();
+    }
+  };
+
+  up = (e) => {
+    const d = this.drag;
+    if (!d) return;
+    this.drag = null;
+    this.svg.style.cursor = 'grab';
+    if (!d.moved && e.type === 'pointerup') this.select(d.tile);
+  };
+}

@@ -13,3 +13,7 @@ export const NARROW_QUERY = '(max-width: 760px)';
 export const SHEET_PEEK = 104;
 // Share of the screen height the open bottom sheet covers.
 export const SHEET_OPEN = 0.58;
+
+// How many live Wikipedia articles a place shows at once. Shuffle draws
+// another set of this size from the larger pool that was fetched.
+export const LIVE_ARTICLES_SHOWN = 8;

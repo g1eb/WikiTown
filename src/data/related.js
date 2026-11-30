@@ -1,0 +1,30 @@
+// Seed articles for each tile's live reading list. Wikipedia is asked for
+// articles similar to these ("more like this"). A tile without an entry is
+// seeded with its main article alone, which works well for most places.
+//
+// Add or adjust a row here when a tile's live list drifts off topic, for
+// example towards a long run of individual buildings instead of the subject.
+export const RELATED_SEEDS = {
+  market: ['Marketplace', 'Bazaar', 'Street food', 'Bargaining'],
+  cafe: ['Coffeehouse', 'Coffee', 'Barista'],
+  bakery: ['Bakery', 'Bread', 'Baking', 'Pastry'],
+  townhall: ['Town hall', 'Mayor', 'City council'],
+  courthouse: ['Courthouse', 'Courtroom', 'Judge'],
+  exchange: ['Stock exchange', 'Stock market'],
+  cemetery: ['Cemetery', 'Burial', 'Headstone', 'Funeral'],
+  school: ['School', 'Teacher', 'Classroom'],
+  museum: ['Museum', 'Curator', 'Exhibition'],
+  theater: ['Theater (structure)', 'Theatre', 'Play (theatre)'],
+  gallery: ['Art museum', 'Painting', 'Art exhibition', 'Sculpture'],
+  concert: ['Concert', 'Orchestra'],
+  hospital: ['Hospital', 'Emergency department', 'Nursing', 'Surgery'],
+  gym: ['Gym', 'Physical fitness', 'Strength training'],
+  station: ['Train station', 'Railway platform', 'Rail transport', 'Railway signalling'],
+  harbor: ['Harbor', 'Port', 'Dock'],
+  radio: ['Radio masts and towers', 'Radio broadcasting'],
+  farm: ['Farm', 'Crop rotation', 'Livestock', 'Tractor'],
+  windmill: ['Windmill', 'Watermill', 'Wind power', 'Millstone'],
+  vineyard: ['Vineyard', 'Viticulture', 'Winemaking'],
+  beach: ['Beach', 'Sand', 'Tide', 'Surfing'],
+  volcano: ['Volcano', 'Lava', 'Types of volcanic eruptions'],
+};

@@ -17,12 +17,23 @@ npm run build    # production build in dist/
 npm run preview  # serve the production build locally
 ```
 
+## Checking Wikipedia titles
+
+Wikipedia articles get renamed, merged and turned into disambiguation pages. To check every title the town links to (curated articles, main articles, live-list seeds and categories):
+
+```sh
+npm run check:titles
+```
+
+It lists each title that no longer exists, redirects elsewhere, is a disambiguation page or is spelled differently on Wikipedia, with the place it belongs to and the file to edit. The exit code is 0 when everything is fine, 1 when something needs fixing and 2 when Wikipedia could not be reached.
+
 ## Project layout
 
 - `src/data/`: the town itself. `tiles.js` holds districts and tile positions, `art.js` the tile illustrations, `articles.js` the hand-written reading lists, `related.js` the seed articles for live lists.
 - `src/map/`: hex geometry and `MapController`, which animates the SVG map directly with GSAP (camera, selection, dragging, keyboard).
 - `src/components/`: the React components for the map, sidebar and about dialog.
 - `src/config.js`: tuning values such as selection zoom and dim strength.
+- `scripts/check-titles.js`: the title check described above.
 - `prototype/`: the original design prototype, kept for reference.
 
 - `src/wiki.js` and `src/useRelatedArticles.js`: the Wikipedia API call and the hook that loads a tile's live list.

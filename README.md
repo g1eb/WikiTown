@@ -19,10 +19,20 @@ npm run preview  # serve the production build locally
 
 ## Project layout
 
-- `src/data/`: the town itself. `tiles.js` holds districts and tile positions, `art.js` the tile illustrations, `articles.js` the hand-written reading lists.
+- `src/data/`: the town itself. `tiles.js` holds districts and tile positions, `art.js` the tile illustrations, `articles.js` the hand-written reading lists, `related.js` the seed articles for live lists.
 - `src/map/`: hex geometry and `MapController`, which animates the SVG map directly with GSAP (camera, selection, dragging, keyboard).
 - `src/components/`: the React components for the map, sidebar and about dialog.
 - `src/config.js`: tuning values such as selection zoom and dim strength.
 - `prototype/`: the original design prototype, kept for reference.
 
-React, GSAP and the fonts are bundled with the app, so the page makes no third-party requests.
+- `src/wiki.js` and `src/useRelatedArticles.js`: the Wikipedia API call and the hook that loads a tile's live list.
+
+## Live reading lists
+
+Opening a place asks Wikipedia's search API for articles similar to that tile's seed articles (`morelike:` search). A tile is seeded with its main article unless `src/data/related.js` lists others. The closest matches are shown first, and Shuffle draws a different set from the 40 results fetched. Results are kept in memory for the visit and nothing is stored on the device.
+
+To tune a tile whose list drifts off topic, add or edit its row in `src/data/related.js`.
+
+## Privacy
+
+React, GSAP and the fonts are bundled with the app. The only third-party requests are the anonymous, cookie-free calls to the Wikipedia API when a place is opened. WikiTown sets no cookies and has no analytics.

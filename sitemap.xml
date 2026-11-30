@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WikiTown is a single page. Places such as /#lighthouse are part of that
+     page, and search engines ignore the part of an address after "#". -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://wikitown.info/</loc>
+  </url>
+</urlset>

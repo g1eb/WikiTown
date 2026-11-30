@@ -26,6 +26,14 @@ npm run preview  # serve the production build locally
 - `prototype/`: the original design prototype, kept for reference.
 
 - `src/wiki.js` and `src/useRelatedArticles.js`: the Wikipedia API call and the hook that loads a tile's live list.
+- `src/useTileInUrl.js`: keeps the selected place and the address bar in step.
+
+## Getting around
+
+- Click or tap a place to open it; drag to pan.
+- Zoom with the mouse wheel, a trackpad or two-finger pinch, the on-screen buttons, or the `+`, `-` and `0` keys.
+- Arrow keys move between neighbouring places, Enter opens one and Escape returns to the map.
+- Each place has its own link, such as `/#lighthouse`, and the browser's Back and Forward buttons retrace the route.
 
 ## Live reading lists
 

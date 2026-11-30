@@ -1,11 +1,70 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { LIVE_ARTICLES_SHOWN } from '../config.js';
 import { ARTICLES } from '../data/articles.js';
 import { DISTRICTS } from '../data/tiles.js';
 import { D } from '../map/motion.js';
+import { useRelatedArticles } from '../useRelatedArticles.js';
 import { wikiUrl } from '../wiki.js';
 
-const PLACEHOLDER_SLOTS = Array.from({ length: 8 }, (_, i) => String(i + 1).padStart(2, '0'));
+// A random selection of `count` items.
+function sample(items, count) {
+  const pool = [...items];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, count);
+}
+
+function ArticleList({ articles }) {
+  return (
+    <ul className="articles">
+      {articles.map(({ title, summary }) => (
+        <li key={title}>
+          <a href={wikiUrl(title)} target="_blank" rel="noopener noreferrer">
+            <span className="article-title">{title} <span aria-hidden="true">↗</span></span>
+            {summary && <span className="article-sum">{summary}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Reading list fetched from Wikipedia when the place is opened. It starts with
+// the closest matches; Shuffle swaps in a random set from the rest of the pool.
+function LiveArticles({ tile }) {
+  const { status, articles, retry } = useRelatedArticles(tile);
+  const [shuffled, setShuffled] = useState(null);
+  const shown = shuffled ?? articles.slice(0, LIVE_ARTICLES_SHOWN);
+
+  return (
+    <section className="live" aria-busy={status === 'loading'}>
+      <div className="live-head">
+        <div className="eyebrow">More to explore</div>
+        {status === 'ready' && articles.length > LIVE_ARTICLES_SHOWN && (
+          <button className="btn-small" onClick={() => setShuffled(sample(articles, LIVE_ARTICLES_SHOWN))}>Shuffle</button>
+        )}
+      </div>
+      {status === 'loading' && (
+        <div className="slots" role="status">
+          <span className="sr-only">Fetching articles from Wikipedia</span>
+          {Array.from({ length: 4 }, (_, i) => <div key={i} className="slot" />)}
+        </div>
+      )}
+      {status === 'error' && (
+        <div className="live-note" role="status">
+          <p>Wikipedia could not be reached for more articles. The other links here still work.</p>
+          <button className="btn-small" onClick={retry}>Try again</button>
+        </div>
+      )}
+      {status === 'ready' && (shown.length > 0
+        ? <ArticleList articles={shown} />
+        : <p className="live-note">Wikipedia had nothing more to suggest for this place.</p>)}
+    </section>
+  );
+}
 
 function EmptyState({ narrow }) {
   return (
@@ -39,7 +98,8 @@ function EmptyState({ narrow }) {
 
 function PlacePanel({ tile, panelRef, onClose }) {
   const district = DISTRICTS[tile.district];
-  const articles = ARTICLES[tile.id] || [];
+  // Hand-written picks, where the tile has them.
+  const curated = (ARTICLES[tile.id] || []).map(([title, summary]) => ({ title, summary }));
   return (
     <div ref={panelRef} className="side-panel">
       <div className="panel-top">
@@ -49,32 +109,20 @@ function PlacePanel({ tile, panelRef, onClose }) {
       <h2>{tile.label}</h2>
       <p className="blurb">{tile.blurb}</p>
 
-      {articles.length > 0 ? (
+      {curated.length > 0 ? (
         <>
-          <div className="eyebrow">{articles.length} articles to wander into</div>
-          <ul className="articles">
-            {articles.map(([title, summary]) => (
-              <li key={title}>
-                <a href={wikiUrl(title)} target="_blank" rel="noopener noreferrer">
-                  <span className="article-title">{title} <span aria-hidden="true">↗</span></span>
-                  <span className="article-sum">{summary}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="eyebrow">{curated.length} articles to wander into</div>
+          <ArticleList articles={curated} />
         </>
       ) : (
-        <>
-          <a className="start-here" href={wikiUrl(tile.wiki)} target="_blank" rel="noopener noreferrer">
-            <span className="article-title">Start here: {tile.wiki} <span aria-hidden="true">↗</span></span>
-            <span className="article-sum">The main Wikipedia article for this place.</span>
-          </a>
-          <div className="eyebrow">Reading list still being written</div>
-          <div className="slots">
-            {PLACEHOLDER_SLOTS.map((n) => <div key={n} className="slot">article slot {n}</div>)}
-          </div>
-        </>
+        <a className="start-here" href={wikiUrl(tile.wiki)} target="_blank" rel="noopener noreferrer">
+          <span className="article-title">Start here: {tile.wiki} <span aria-hidden="true">↗</span></span>
+          <span className="article-sum">The main Wikipedia article for this place.</span>
+        </a>
       )}
+
+      {/* Keyed by tile so that a shuffle doesn't carry over to the next place. */}
+      <LiveArticles key={tile.id} tile={tile} />
 
       <a className="category-link" href={wikiUrl('Category:' + tile.category)} target="_blank" rel="noopener noreferrer">
         Browse Category:{tile.category} on Wikipedia ↗

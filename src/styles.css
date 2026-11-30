@@ -84,12 +84,22 @@ kbd { font: 700 13px var(--body); background: #fff; border: 2px solid var(--pape
 .article-title { display: block; font-weight: 800; font-size: 16px; line-height: 1.3; }
 .article-sum { display: block; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
 
-.start-here { display: block; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--paper-edge); text-decoration: none; margin-bottom: 14px; }
+.start-here { display: block; padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid var(--paper-edge); text-decoration: none; }
 .start-here:hover { background: var(--highlight); }
 .start-here .article-title { line-height: normal; }
 .start-here .article-sum { line-height: normal; }
+
+/* Live list from Wikipedia */
+.live { margin-top: 20px; }
+.live-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; }
+.btn-small { font: 800 13px var(--body); color: var(--ink); background: #fff; border: 2px solid var(--paper-line); border-radius: 999px; padding: 5px 14px; min-height: 32px; cursor: pointer; }
+.btn-small:hover { background: var(--highlight); }
+.live-note { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.live-note p { margin: 0 0 10px; }
 .slots { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.slot { padding: 10px 12px; border-radius: 12px; border: 2px dashed var(--paper-line); font: 12px ui-monospace, Menlo, monospace; color: var(--ink-faint); }
+.slot { height: 40px; border-radius: 12px; border: 2px dashed var(--paper-line); animation: slot-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes slot-pulse { from { opacity: 1; } to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .slot { animation: none; } }
 .category-link { display: inline-block; margin-top: 18px; font-weight: 700; font-size: 14px; }
 
 /* ---- About dialog */

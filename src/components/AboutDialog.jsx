@@ -8,8 +8,9 @@ export default function AboutDialog({ onClose }) {
           that looks interesting, and follow the reading list wherever it goes.
         </p>
         <p className="fine">
-          Article text belongs to Wikipedia contributors and is available under CC BY-SA 4.0. WikiTown uses no
-          cookies, accounts or analytics.
+          Article text belongs to Wikipedia contributors and is available under CC BY-SA 4.0. Reading lists are
+          fetched from Wikipedia as you explore, so Wikipedia sees those requests just as it would on a visit.
+          WikiTown itself uses no cookies, accounts or analytics.
         </p>
         <button className="btn-primary" onClick={onClose}>Back to town</button>
       </div>

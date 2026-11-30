@@ -2,3 +2,7 @@ node_modules/
 dist/
 .DS_Store
 *.local
+
+# Server-side visitor stats script and its country database; kept out of the public repository.
+scripts/server/**/*
+dbip-country-lite*

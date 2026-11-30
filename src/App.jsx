@@ -7,6 +7,7 @@ import { NARROW_QUERY } from './config.js';
 import { TILES } from './data/tiles.js';
 import { BY_ID } from './map/geometry.js';
 import { useMediaQuery } from './useMediaQuery.js';
+import { showTileInUrl, useTileInUrl } from './useTileInUrl.js';
 
 export default function App() {
   const narrow = useMediaQuery(NARROW_QUERY);
@@ -18,6 +19,13 @@ export default function App() {
   // Selection always goes through the map so the camera and tiles stay in step.
   const select = useCallback((id) => controller.current?.select(id), []);
   const deselect = useCallback(() => select(null), [select]);
+  useTileInUrl(select);
+
+  // Called by the map whenever the selection actually changes.
+  const onSelect = useCallback((id) => {
+    setSelected(id);
+    showTileInUrl(id);
+  }, []);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -47,7 +55,7 @@ export default function App() {
 
       <main className="main">
         <div className="map-wrap">
-          <TownMap narrow={narrow} controllerRef={controller} onSelect={setSelected} onAnnounce={setAnnounce} />
+          <TownMap narrow={narrow} controllerRef={controller} onSelect={onSelect} onAnnounce={setAnnounce} />
           <ZoomControls controllerRef={controller} />
           <div className="sr-only" aria-live="polite">{announce}</div>
         </div>

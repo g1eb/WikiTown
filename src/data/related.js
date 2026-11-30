@@ -26,5 +26,5 @@ export const RELATED_SEEDS = {
   windmill: ['Windmill', 'Watermill', 'Wind power', 'Millstone'],
   vineyard: ['Vineyard', 'Viticulture', 'Winemaking'],
   beach: ['Beach', 'Sand', 'Tide', 'Surfing'],
-  volcano: ['Volcano', 'Lava', 'Types of volcanic eruptions'],
+  volcano: ['Volcano', 'Lava', 'Volcanic eruption'],
 };

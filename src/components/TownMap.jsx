@@ -18,7 +18,7 @@ const TownSvg = memo(function TownSvg({ svgRef }) {
       height="100%"
       tabIndex={0}
       role="application"
-      aria-label="Town map. Use arrow keys to move between places, Enter to visit, Escape to return."
+      aria-label="Town map. Use arrow keys to move between places, Enter to visit, Escape to return, plus and minus to zoom."
     >
       <defs>
         <clipPath id="wt-hex"><polygon points={hexPoints(56)} /></clipPath>

@@ -1,14 +1,14 @@
 import gsap from 'gsap';
 import { DISTRICTS, TILES } from '../data/tiles.js';
-import { DIM_STRENGTH, SELECT_ZOOM, SHEET_OPEN, SHEET_PEEK } from '../config.js';
+import { DIM_STRENGTH, SELECT_ZOOM, SHEET_OPEN, SHEET_PEEK, ZOOM_IN_LIMIT, ZOOM_OUT_LIMIT, ZOOM_STEP } from '../config.js';
 import { BOUNDS, BY_ID, CENTER, NEIGHBORS, POS } from './geometry.js';
 import { D, idleMotionOn } from './motion.js';
 
 const DEFAULT_FOCUS = 'market';
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
-// Drives the town map's SVG directly: camera, selection, hover, dragging and
-// keyboard movement. It works outside React so that panning and tweening never
+// Drives the town map's SVG directly: camera, selection, hover, dragging,
+// zooming and keyboard movement. It works outside React so that panning and tweening never
 // trigger a re-render; React is only told when the selection changes.
 export class MapController {
   constructor(svg, { narrow, onSelect, onAnnounce }) {
@@ -25,6 +25,8 @@ export class MapController {
     this.base = 1;
     this.idle = [];
     this.drag = null;
+    this.touches = new Map(); // active touch points, for pinch zoom
+    this.pinch = null;
     this.focusId = null;
     this.kbLabel = null;
     this.ax = 0;
@@ -67,6 +69,7 @@ export class MapController {
     s[f]('pointermove', this.move);
     s[f]('pointerup', this.up);
     s[f]('pointercancel', this.up);
+    s[f]('wheel', this.wheel, { passive: false });
     s[f]('keydown', this.key);
     s[f]('focus', this.focus);
     s[f]('blur', this.hideRing);
@@ -142,6 +145,84 @@ export class MapController {
     Object.assign(this.view, this.sel ? this.selView(this.sel) : this.home());
     this.apply();
   };
+
+  // ---- Zoom
+
+  clampCentre(fx, fy) {
+    return {
+      fx: Math.max(BOUNDS.x0 - 80, Math.min(BOUNDS.x1 + 80, fx)),
+      fy: Math.max(BOUNDS.y0 - 80, Math.min(BOUNDS.y1 + 80, fy)),
+    };
+  }
+
+  clampZoom(s) {
+    return Math.max(this.base * ZOOM_OUT_LIMIT, Math.min(ZOOM_IN_LIMIT, s));
+  }
+
+  // Screen position of the view's centre, and the map point under screen point (px, py).
+  centre() {
+    return { x: this.size.w / 2, y: (this.size.h - this.view.inset) / 2 };
+  }
+
+  mapPointAt(px, py) {
+    const c = this.centre();
+    return { x: this.view.fx + (px - c.x) / this.view.s, y: this.view.fy + (py - c.y) / this.view.s };
+  }
+
+  // Camera that shows map point m at screen point (px, py) at zoom s.
+  viewWith(s, m, px, py) {
+    const c = this.centre();
+    return { s, ...this.clampCentre(m.x - (px - c.x) / s, m.y - (py - c.y) / s) };
+  }
+
+  // Zoom in (factor > 1) or out around the centre of the view, animated.
+  zoomBy(factor) {
+    const c = this.centre();
+    this.go(this.viewWith(this.clampZoom(this.view.s * factor), this.mapPointAt(c.x, c.y), c.x, c.y), 0.3);
+  }
+
+  // Back to the selected place, or to the whole town when nothing is selected.
+  resetView() {
+    this.go(this.sel ? this.selView(this.sel) : this.home());
+  }
+
+  // Mouse wheel and trackpad: zoom around the pointer.
+  wheel = (e) => {
+    e.preventDefault();
+    const r = this.svg.getBoundingClientRect();
+    const px = e.clientX - r.left;
+    const py = e.clientY - r.top;
+    const lines = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? r.height : 1;
+    // Trackpad pinches arrive as small ctrl+wheel deltas and need more gain.
+    const gain = e.ctrlKey ? 0.01 : 0.0015;
+    const s = this.clampZoom(this.view.s * Math.exp(-e.deltaY * lines * gain));
+    gsap.killTweensOf(this.view);
+    Object.assign(this.view, this.viewWith(s, this.mapPointAt(px, py), px, py));
+    this.apply();
+  };
+
+  // Two fingers: the map point under their midpoint stays under it while the
+  // distance between them sets the zoom, so one gesture pans and zooms.
+  startPinch() {
+    const [a, b] = [...this.touches.values()];
+    const r = this.svg.getBoundingClientRect();
+    gsap.killTweensOf(this.view);
+    this.drag = null;
+    this.svg.style.cursor = 'grab';
+    this.pinch = {
+      distance: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+      s: this.view.s,
+      anchor: this.mapPointAt((a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top),
+    };
+  }
+
+  movePinch() {
+    const [a, b] = [...this.touches.values()];
+    const r = this.svg.getBoundingClientRect();
+    const s = this.clampZoom(this.pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / this.pinch.distance);
+    Object.assign(this.view, this.viewWith(s, this.pinch.anchor, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top));
+    this.apply();
+  }
 
   setNarrow(narrow) {
     if (narrow === this.narrow) return;
@@ -269,19 +350,35 @@ export class MapController {
       e.preventDefault();
       if (!this.kbLabel) this.setFocus(id);
       this.select(id);
+    } else if (e.key === '+' || e.key === '=') {
+      this.zoomBy(ZOOM_STEP);
+    } else if (e.key === '-' || e.key === '_') {
+      this.zoomBy(1 / ZOOM_STEP);
+    } else if (e.key === '0') {
+      this.resetView();
     }
   };
 
-  // ---- Pointer: drag to pan, click to select
+  // ---- Pointer: drag to pan, click to select, pinch to zoom
 
   down = (e) => {
     if (e.button) return;
+    if (e.pointerType === 'touch') {
+      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.touches.size === 2) this.startPinch();
+      if (this.touches.size > 1) return;
+    }
     const t = e.target.closest && e.target.closest('[data-tile]');
     this.drag = { x: e.clientX, y: e.clientY, fx: this.view.fx, fy: this.view.fy, moved: false, tile: t ? t.getAttribute('data-tile') : null };
     this.hideRing();
   };
 
   move = (e) => {
+    if (this.touches.has(e.pointerId)) this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.pinch) {
+      if (this.touches.size === 2) this.movePinch();
+      return;
+    }
     const d = this.drag;
     if (!d) return;
     const dx = e.clientX - d.x;
@@ -293,13 +390,18 @@ export class MapController {
       gsap.killTweensOf(this.view);
     }
     if (d.moved) {
-      this.view.fx = Math.max(BOUNDS.x0 - 80, Math.min(BOUNDS.x1 + 80, d.fx - dx / this.view.s));
-      this.view.fy = Math.max(BOUNDS.y0 - 80, Math.min(BOUNDS.y1 + 80, d.fy - dy / this.view.s));
+      Object.assign(this.view, this.clampCentre(d.fx - dx / this.view.s, d.fy - dy / this.view.s));
       this.apply();
     }
   };
 
   up = (e) => {
+    this.touches.delete(e.pointerId);
+    if (this.pinch) {
+      // Lifting one finger ends the pinch; the finger left behind neither drags nor selects.
+      if (this.touches.size < 2) this.pinch = null;
+      return;
+    }
     const d = this.drag;
     if (!d) return;
     this.drag = null;

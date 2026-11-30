@@ -17,3 +17,10 @@ export const SHEET_OPEN = 0.58;
 // How many live Wikipedia articles a place shows at once. Shuffle draws
 // another set of this size from the larger pool that was fetched.
 export const LIVE_ARTICLES_SHOWN = 8;
+
+// Zoom limits. Zooming out is relative to the view that fits the whole town;
+// zooming in is an absolute scale.
+export const ZOOM_OUT_LIMIT = 0.75;
+export const ZOOM_IN_LIMIT = 2.4;
+// How much one press of a zoom button or key zooms.
+export const ZOOM_STEP = 1.35;

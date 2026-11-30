@@ -40,6 +40,11 @@ a:hover { color: var(--link-hover); }
 
 .town-map { display: block; position: absolute; inset: 0; touch-action: none; cursor: grab; outline: none; user-select: none; }
 
+.zoom { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 1; }
+.zoom button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 800 22px/1 var(--body); cursor: pointer; box-shadow: 0 2px 0 var(--ink); }
+.zoom button:hover { background: var(--highlight); }
+.zoom button:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
+
 /* ---- Buttons */
 
 .btn-primary { font: 800 15px var(--body); color: var(--ink); background: var(--gold); border: 2px solid var(--ink); border-radius: 999px; padding: 9px 18px; min-height: 44px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }

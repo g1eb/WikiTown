@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import AboutDialog from './components/AboutDialog.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import TownMap from './components/TownMap.jsx';
+import ZoomControls from './components/ZoomControls.jsx';
 import { NARROW_QUERY } from './config.js';
 import { TILES } from './data/tiles.js';
 import { BY_ID } from './map/geometry.js';
@@ -47,6 +48,7 @@ export default function App() {
       <main className="main">
         <div className="map-wrap">
           <TownMap narrow={narrow} controllerRef={controller} onSelect={setSelected} onAnnounce={setAnnounce} />
+          <ZoomControls controllerRef={controller} />
           <div className="sr-only" aria-live="polite">{announce}</div>
         </div>
         <Sidebar tile={selected ? BY_ID[selected] : null} narrow={narrow} onClose={deselect} />

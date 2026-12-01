@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { DISTRICTS, TILES } from '../data/tiles.js';
+import { DISTRICTS, SIZE, TILES } from '../data/tiles.js';
 import { DIM_STRENGTH, SELECT_ZOOM, SHEET_OPEN, SHEET_PEEK, ZOOM_IN_LIMIT, ZOOM_OUT_LIMIT, ZOOM_STEP } from '../config.js';
 import { BOUNDS, BY_ID, CENTER, NEIGHBORS, POS } from './geometry.js';
 import { D, idleMotionOn } from './motion.js';
@@ -117,7 +117,11 @@ export class MapController {
   measure() {
     const b = this.svg.getBoundingClientRect();
     this.size = { w: b.width, h: b.height };
-    this.base = Math.max(0.4, Math.min(1.2, b.width / 900, (b.height - (this.narrow ? SHEET_PEEK : 0)) / 900));
+    // The zoom at which the whole town fits, with a little sea around it.
+    const townWidth = BOUNDS.x1 - BOUNDS.x0 + Math.sqrt(3) * SIZE + 40;
+    const townHeight = BOUNDS.y1 - BOUNDS.y0 + 2 * SIZE + 40;
+    const room = b.height - (this.narrow ? SHEET_PEEK : 0);
+    this.base = Math.max(0.3, Math.min(1.2, b.width / townWidth, room / townHeight));
   }
 
   home() {

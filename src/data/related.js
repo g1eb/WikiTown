@@ -7,6 +7,7 @@
 export const RELATED_SEEDS = {
   market: ['Marketplace', 'Bazaar', 'Street food', 'Bargaining'],
   cafe: ['Coffeehouse', 'Coffee', 'Barista'],
+  coffeeshop: ['Coffee bean', 'Coffee roasting', 'Coffee production'],
   bakery: ['Bakery', 'Bread', 'Baking', 'Pastry'],
   townhall: ['Town hall', 'Mayor', 'Local government'],
   courthouse: ['Courthouse', 'Courtroom', 'Judge'],

@@ -17,7 +17,7 @@ export const ARTICLES = {
     ['Gratuity', 'The small extra that causes big arguments.'],
   ],
   cafe: [
-    ['Coffee', 'A roasted seed that keeps the world awake.'],
+    ['Coffee culture', 'How a hot drink became a daily ritual.'],
     ['Espresso', 'Coffee under pressure, in a very small cup.'],
     ['Barista', 'The person between you and your morning.'],
     ['Viennese coffee house culture', 'Where one cup rents you a table all afternoon.'],
@@ -36,6 +36,13 @@ export const ARTICLES = {
     ['Concierge', 'The person who can get you a table anywhere.'],
     ['Capsule hotel', 'A room just big enough to sleep in.'],
     ['Room service', 'Dinner that comes to you, under a silver lid.'],
+  ],
+  coffeeshop: [
+    ['Coffee', 'A roasted seed that keeps the world awake.'],
+    ['Coffee bean', 'Not a bean at all, but the pit of a cherry.'],
+    ['Coffee roasting', 'Green seeds turned brown and fragrant.'],
+    ['Starbucks', 'The Seattle shop that ended up on every corner.'],
+    ['Third-wave coffee', 'Coffee treated like wine, with tasting notes.'],
   ],
   townhall: [
     ['Mayor', 'The person with the chain and the scissors.'],

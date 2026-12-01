@@ -20,6 +20,7 @@ export const RELATED_SEEDS = {
   concert: ['Concert', 'Orchestra'],
   hospital: ['Hospital', 'Emergency department', 'Nursing', 'Surgery'],
   gym: ['Gym', 'Physical fitness', 'Strength training'],
+  racetrack: ['Race track', 'Motorsport'],
   station: ['Train station', 'Railway platform', 'Rail transport', 'Railway signalling'],
   harbor: ['Harbor', 'Port', 'Dock'],
   radio: ['Radio masts and towers', 'Radio broadcasting'],

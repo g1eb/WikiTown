@@ -177,6 +177,13 @@ export const ARTICLES = {
     ['Wembley Stadium', 'London\u2019s ground under the great arch.'],
     ['Wave (audience)', 'A crowd standing up in turn, for fun.'],
   ],
+  racetrack: [
+    ['Auto racing', 'Going round in circles, very quickly, since the 1890s.'],
+    ['Formula One', 'The fastest travelling circus on Earth.'],
+    ['24 Hours of Le Mans', 'A race that lasts a whole day and night.'],
+    ['Pit stop', 'Four tyres changed in about two seconds.'],
+    ['Racing flags', 'A language of colours, ending in black and white.'],
+  ],
   pool: [
     ['Competitive swimming', 'Racing through water against the clock.'],
     ['Front crawl', 'The fastest way to swim a length.'],

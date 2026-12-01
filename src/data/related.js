@@ -25,6 +25,7 @@ export const RELATED_SEEDS = {
   radio: ['Radio masts and towers', 'Radio broadcasting'],
   farm: ['Farm', 'Crop rotation', 'Livestock', 'Tractor'],
   windmill: ['Windmill', 'Watermill', 'Wind power', 'Millstone'],
+  zoo: ['Zoo', 'Zookeeper', 'Captive breeding'],
   vineyard: ['Vineyard', 'Viticulture', 'Winemaking'],
   beach: ['Beach', 'Sand', 'Tide', 'Surfing'],
   volcano: ['Volcano', 'Lava', 'Volcanic eruption'],

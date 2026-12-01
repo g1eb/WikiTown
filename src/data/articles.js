@@ -261,6 +261,13 @@ export const ARTICLES = {
     ['Wind turbine', 'The windmill\u2019s tall modern cousin.'],
     ['Don Quixote', 'The knight who mistook windmills for giants.'],
   ],
+  zoo: [
+    ['Menagerie', 'The royal animal collections that came before zoos.'],
+    ['Zookeeper', 'Breakfast for hundreds, none of whom say thanks.'],
+    ['London Zoo', 'Opened for scientists in 1828, and for everyone later.'],
+    ['Captive breeding', 'How zoos help bring species back from the brink.'],
+    ['Giraffe', 'The tallest animal on land, with a very long view.'],
+  ],
   vineyard: [
     ['Viticulture', 'The science of growing grapes.'],
     ['Wine', 'Grape juice with time and ambition.'],

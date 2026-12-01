@@ -1,5 +1,5 @@
 // Hand-written reading lists, in the same order as TILES. Each starts with the
-// place's main article (the `wiki` field in tiles.js), followed by five picks.
+// place's main article (the `wiki` field in tiles.js), followed by four picks.
 // Each row is [Wikipedia article title, short summary]. Titles must match
 // Wikipedia exactly, because links are built from them.
 export const ARTICLES = {
@@ -7,7 +7,6 @@ export const ARTICLES = {
     ['Marketplace', 'Where buyers meet sellers, in every culture on Earth.'],
     ['Bazaar', 'A covered maze of stalls, spices and noise.'],
     ["Farmers' market", 'Straight from the field to the folding table.'],
-    ['Night market', 'Shopping and supper after dark.'],
     ['Flea market', 'Other people\u2019s attics, laid out for browsing.'],
     ['Bargaining', 'The ancient dance of asking too much and offering too little.'],
   ],
@@ -15,7 +14,6 @@ export const ARTICLES = {
     ['Restaurant', 'How eating out became a business, and a pastime.'],
     ['Menu', 'A short piece of persuasive writing about dinner.'],
     ['Chef', 'The boss of the kitchen, in the tall hat.'],
-    ['Michelin Guide', 'How a tyre company came to hand out stars.'],
     ['Fast food', 'Dinner in minutes, eaten in fewer.'],
     ['Gratuity', 'The small extra that causes big arguments.'],
   ],
@@ -24,7 +22,6 @@ export const ARTICLES = {
     ['Coffee culture', 'How a hot drink became a daily ritual.'],
     ['Espresso', 'Coffee under pressure, in a very small cup.'],
     ['Barista', 'The person between you and your morning.'],
-    ['Viennese coffee house culture', 'Where one cup rents you a table all afternoon.'],
     ['Latte art', 'Drawing in milk foam, briefly.'],
   ],
   bakery: [
@@ -33,14 +30,12 @@ export const ARTICLES = {
     ['Sourdough', 'Bread raised by a jar of wild microbes.'],
     ['Croissant', 'Butter, folded into dough again and again.'],
     ["Baker's yeast", 'The tiny fungus that makes dough rise.'],
-    ['Baguette', 'A long loaf with its own laws in France.'],
   ],
   hotel: [
     ['Hotel', 'The business of sleeping somewhere that isn\u2019t home.'],
     ['Inn', 'A bed, a meal and a stable for the horse.'],
     ['Motel', 'The hotel you can park right outside.'],
     ['Concierge', 'The person who can get you a table anywhere.'],
-    ['Capsule hotel', 'A room just big enough to sleep in.'],
     ['Room service', 'Dinner that comes to you, under a silver lid.'],
   ],
   coffeeshop: [
@@ -49,7 +44,6 @@ export const ARTICLES = {
     ['Coffee roasting', 'Green seeds turned brown and fragrant.'],
     ['Starbucks', 'The Seattle shop that ended up on every corner.'],
     ['Third-wave coffee', 'Coffee treated like wine, with tasting notes.'],
-    ['Cold brew coffee', 'Steeped for hours in cold water, with no heat at all.'],
   ],
   townhall: [
     ['Town hall', 'The building where a town runs itself.'],
@@ -57,13 +51,11 @@ export const ARTICLES = {
     ['Local government', 'The level that fixes the potholes.'],
     ['Town meeting', 'Democracy with everyone in one room.'],
     ['Election', 'Counting hands, slips of paper or clicks.'],
-    ['Town crier', 'The news, shouted, before there were papers.'],
   ],
   bank: [
     ['Bank', 'What a bank is, and how it makes money from money.'],
     ['Central bank', 'The bank behind the banks, steering a country\u2019s money.'],
     ['Interest (economics)', 'The price of borrowing, and the reward for waiting.'],
-    ['Credit union', 'A bank owned by the people who use it.'],
     ['Bank run', 'What happens when everyone wants their money at once.'],
     ['History of banking', 'From grain loans in Mesopotamia to apps on a phone.'],
   ],
@@ -73,7 +65,6 @@ export const ARTICLES = {
     ['Jury', 'Twelve strangers asked to agree.'],
     ['Trial', 'Two sides, one story to settle.'],
     ['Common law', 'Rules built up one ruling at a time.'],
-    ['Gavel', 'The little hammer that calls for order.'],
   ],
   exchange: [
     ['Stock exchange', 'A marketplace where the goods are pieces of companies.'],
@@ -81,7 +72,6 @@ export const ARTICLES = {
     ['Initial public offering', 'The day a company invites everyone in.'],
     ['Market trend', 'Why traders talk about bulls and bears.'],
     ['Wall Street crash of 1929', 'The week the roaring twenties went quiet.'],
-    ['Tulip mania', 'When flower bulbs cost as much as houses.'],
   ],
   police: [
     ['Police station', 'The front desk, the cells and the lost property box.'],
@@ -89,14 +79,12 @@ export const ARTICLES = {
     ['Detective', 'Solving the case one clue at a time.'],
     ['Forensic science', 'The laboratory joins the investigation.'],
     ['Fingerprint', 'The pattern on your fingertips that only you have.'],
-    ['Peelian principles', 'Nine old ideas about policing by consent.'],
   ],
   post: [
     ['Post office', 'The counter where letters begin their journey.'],
     ['Mail', 'Getting a message from here to almost anywhere.'],
     ['Postage stamp', 'A tiny receipt you lick and stick.'],
     ['Penny Black', 'The world\u2019s first stamp, from 1840.'],
-    ['Pony Express', 'Riders racing letters across a continent.'],
     ['Postal code', 'A few characters that find your street.'],
   ],
   fire: [
@@ -104,7 +92,6 @@ export const ARTICLES = {
     ['Firefighter', 'The people who run towards the smoke.'],
     ['Fire engine', 'A pump, a tank and a ladder on wheels.'],
     ['Fire hydrant', 'The water supply waiting on the pavement.'],
-    ['Great Fire of London', 'Four days in 1666 that reshaped a city.'],
     ['Smoke detector', 'The small alarm on the ceiling that saves lives.'],
   ],
   church: [
@@ -113,20 +100,17 @@ export const ARTICLES = {
     ['Gothic architecture', 'Pointed arches reaching for the sky.'],
     ['Stained glass', 'Stories told in coloured light.'],
     ['Pipe organ', 'A whole orchestra played by one person.'],
-    ['Gargoyle', 'A carved monster with a job: spitting rainwater.'],
   ],
   cemetery: [
     ['Cemetery', 'Where a town remembers its dead.'],
     ['Gravestone', 'A name and two dates, carved to last.'],
     ['Epitaph', 'A life summed up in one line.'],
     ['Catacombs', 'Burial corridors beneath the city streets.'],
-    ['Père Lachaise Cemetery', 'The famous resting place of famous Parisians.'],
     ['Mausoleum', 'A house built for someone who has died.'],
   ],
   library: [
     ['Library', 'A collection of books, and the idea of sharing them.'],
     ['Librarian', 'A guide to everything ever written down.'],
-    ['Library of Alexandria', 'The ancient world\u2019s great collection, and its loss.'],
     ['Dewey Decimal Classification', 'A number for every subject on the shelf.'],
     ['Public library', 'Free books for everyone, a radical idea.'],
     ['Book', 'Pages, a spine and somebody\u2019s whole world.'],
@@ -137,13 +121,11 @@ export const ARTICLES = {
     ['Classroom', 'Rows of desks, or circles, or screens.'],
     ['Kindergarten', 'A \u201cgarden for children\u201d, invented in Germany.'],
     ['Homework', 'School that follows you home.'],
-    ['Blackboard', 'Slate, chalk and a cloud of dust.'],
   ],
   museum: [
     ['Museum', 'A building for keeping things worth remembering.'],
     ['Curator', 'The person who decides what goes on the wall.'],
     ['Cabinet of curiosities', 'A room of wonders, before museums existed.'],
-    ['Louvre', 'A palace that became the most visited museum.'],
     ['Natural history museum', 'Dinosaur bones, pinned beetles and moon rocks.'],
     ['Exhibition', 'Objects arranged to tell a story.'],
   ],
@@ -152,7 +134,6 @@ export const ARTICLES = {
     ['Theatre', 'People pretending, for people watching.'],
     ['Theatre of ancient Greece', 'Masks, a chorus and the first tragedies.'],
     ['Proscenium', 'The picture frame around the stage.'],
-    ['Globe Theatre', 'Shakespeare\u2019s round wooden playhouse.'],
     ['Stagecraft', 'Lights, sets and everything behind the curtain.'],
   ],
   gallery: [
@@ -161,7 +142,6 @@ export const ARTICLES = {
     ['Sculpture', 'Art you can walk all the way around.'],
     ['Impressionism', 'Painters who chased the light outdoors.'],
     ['Art exhibition', 'A room hung for looking slowly.'],
-    ['Mona Lisa', 'The small portrait behind the big crowd.'],
   ],
   concert: [
     ['Concert', 'Live music, played for a room full of listeners.'],
@@ -169,7 +149,6 @@ export const ARTICLES = {
     ['Symphony', 'A long piece in several moods.'],
     ['Conducting', 'Leading the music without playing a note.'],
     ['Architectural acoustics', 'Why some halls make music sound better.'],
-    ['Encore', 'When the applause earns one more.'],
   ],
   hospital: [
     ['Hospital', 'How the modern house of healing works.'],
@@ -177,14 +156,12 @@ export const ARTICLES = {
     ['Triage', 'Deciding who needs help first.'],
     ['Nursing', 'The profession at the bedside, day and night.'],
     ['Surgery', 'Healing with steady hands and sharp tools.'],
-    ['Florence Nightingale', 'The lady with the lamp, and with the statistics.'],
   ],
   pharmacy: [
     ['Pharmacy', 'The science, and the shop, of preparing medicines.'],
     ['Pharmacist', 'The expert behind the counter.'],
     ['Medication', 'Chemistry in the service of feeling better.'],
     ['Penicillin', 'The mould that changed medicine.'],
-    ['Aspirin', 'Willow bark\u2019s famous descendant.'],
     ['Placebo', 'The pill with nothing in it that sometimes works.'],
   ],
   gym: [
@@ -193,28 +170,24 @@ export const ARTICLES = {
     ['Strength training', 'Lifting heavy things on purpose.'],
     ['Aerobic exercise', 'Getting the heart and lungs working.'],
     ['Yoga', 'An ancient practice of posture and breath.'],
-    ['Delayed onset muscle soreness', 'Why it hurts two days later.'],
   ],
   stadium: [
     ['Stadium', 'A field wrapped in tens of thousands of seats.'],
     ['Colosseum', 'Rome\u2019s arena for fifty thousand spectators.'],
     ['Olympic Games', 'The world\u2019s athletes, gathered in one city.'],
     ['Amphitheatre', 'Seats in a ring so everyone can see.'],
-    ['Wembley Stadium', 'London\u2019s ground under the great arch.'],
     ['Wave (audience)', 'A crowd standing up in turn, for fun.'],
   ],
   racetrack: [
     ['Race track', 'A loop built for going fast, on wheels, hooves or feet.'],
     ['Auto racing', 'Going round in circles, very quickly, since the 1890s.'],
     ['Formula One', 'The fastest travelling circus on Earth.'],
-    ['24 Hours of Le Mans', 'A race that lasts a whole day and night.'],
     ['Pit stop', 'Four tyres changed in about two seconds.'],
     ['Racing flags', 'A language of colours, ending in black and white.'],
   ],
   pool: [
     ['Swimming pool', 'A box of water, from Roman baths to back gardens.'],
     ['Competitive swimming', 'Racing through water against the clock.'],
-    ['Front crawl', 'The fastest way to swim a length.'],
     ['Lifeguard', 'The watchful person in the high chair.'],
     ['Olympic-size swimming pool', 'Fifty metres long and a handy unit of volume.'],
     ['Diving (sport)', 'A few seconds of acrobatics before the splash.'],
@@ -222,7 +195,6 @@ export const ARTICLES = {
   park: [
     ['Park', 'Land set aside for no purpose but enjoyment.'],
     ['Urban park', 'A patch of green kept free in the city.'],
-    ['Central Park', 'Manhattan\u2019s landscaped back garden.'],
     ['Playground', 'Swings, slides and scraped knees.'],
     ['Landscape architecture', 'Designing with hills, trees and paths.'],
     ['Picnic', 'A meal that tastes better on a blanket.'],
@@ -232,7 +204,6 @@ export const ARTICLES = {
     ['Rail transport', 'Steel wheels on steel rails.'],
     ['Steam locomotive', 'Fire and water turned into motion.'],
     ['Railway platform', 'Where you wait, and mind the gap.'],
-    ['Grand Central Terminal', 'New York\u2019s cathedral of commuting.'],
     ['High-speed rail', 'Trains that compete with planes.'],
   ],
   factory: [
@@ -241,13 +212,11 @@ export const ARTICLES = {
     ['Assembly line', 'One small job each, over and over.'],
     ['Mass production', 'Thousands of the same thing, cheaply.'],
     ['Automation', 'Teaching machines to mind themselves.'],
-    ['Industrial robot', 'The tireless arm on the factory floor.'],
   ],
   power: [
     ['Power station', 'An industrial plant with one product: electricity.'],
     ['Electricity generation', 'Turning motion, heat or light into current.'],
     ['Electrical grid', 'The continent-sized machine behind every socket.'],
-    ['Steam turbine', 'Spinning blades behind most of the world\u2019s power.'],
     ['Nuclear power', 'Boiling water by splitting atoms.'],
     ['Solar power', 'Electricity straight from sunshine.'],
   ],
@@ -257,7 +226,6 @@ export const ARTICLES = {
     ['Air traffic control', 'The voices keeping the planes apart.'],
     ['Airport terminal', 'Queues, gates and distant departure boards.'],
     ['Jet engine', 'Suck, squeeze, bang, blow.'],
-    ['Wright brothers', 'Two bicycle makers who got off the ground.'],
   ],
   warehouse: [
     ['Warehouse', 'A big building for things on their way elsewhere.'],
@@ -265,7 +233,6 @@ export const ARTICLES = {
     ['Pallet', 'The wooden platform that moves the world\u2019s goods.'],
     ['Forklift', 'A small truck that lifts big loads.'],
     ['Supply chain', 'Every step from raw material to your door.'],
-    ['Barcode', 'Stripes that tell the till what you bought.'],
   ],
   harbor: [
     ['Harbor', 'Sheltered water where ships can rest.'],
@@ -273,7 +240,6 @@ export const ARTICLES = {
     ['Containerization', 'The steel box that reshaped world trade.'],
     ['Tugboat', 'Small, strong boats that push giants around.'],
     ['Tide', 'The sea\u2019s slow breath, pulled by the Moon.'],
-    ['Knot (unit)', 'Why sailors measure speed with a rope.'],
   ],
   lighthouse: [
     ['Lighthouse', 'A tower with a lamp, built to be seen from the sea.'],
@@ -281,12 +247,10 @@ export const ARTICLES = {
     ['Lighthouse keeper', 'A lonely job, now mostly automated.'],
     ['Lighthouse of Alexandria', 'A wonder of the ancient world.'],
     ['Foghorn', 'A warning you hear when you cannot see.'],
-    ['Eddystone Lighthouse', 'Four towers built on one treacherous rock.'],
   ],
   radio: [
     ['Radio masts and towers', 'The tall, thin structures that hold antennas up.'],
     ['Radio', 'Voices and music carried on invisible waves.'],
-    ['Guglielmo Marconi', 'The man who sent signals across the Atlantic.'],
     ['Antenna (radio)', 'The metal that catches the waves.'],
     ['Broadcasting', 'One sender, a million listeners.'],
     ['Morse code', 'The alphabet as dots and dashes.'],
@@ -297,7 +261,6 @@ export const ARTICLES = {
     ['Crop rotation', 'Giving the soil a change of diet.'],
     ['Tractor', 'The machine that replaced the horse.'],
     ['Livestock', 'Cows, sheep, pigs and other four-legged workers.'],
-    ['Scarecrow', 'A straw guard that fools few birds.'],
   ],
   windmill: [
     ['Windmill', 'A machine with sails that grinds, pumps and turns.'],
@@ -305,13 +268,11 @@ export const ARTICLES = {
     ['Gristmill', 'Where grain becomes flour.'],
     ['Millstone', 'Two heavy stones and a lot of patience.'],
     ['Wind turbine', 'The windmill\u2019s tall modern cousin.'],
-    ['Don Quixote', 'The knight who mistook windmills for giants.'],
   ],
   zoo: [
     ['Zoo', 'A collection of wild animals, kept for visitors and science.'],
     ['Menagerie', 'The royal animal collections that came before zoos.'],
     ['Zookeeper', 'Breakfast for hundreds, none of whom say thanks.'],
-    ['London Zoo', 'Opened for scientists in 1828, and for everyone later.'],
     ['Captive breeding', 'How zoos help bring species back from the brink.'],
     ['Giraffe', 'The tallest animal on land, with a very long view.'],
   ],
@@ -321,7 +282,6 @@ export const ARTICLES = {
     ['Wine', 'Grape juice with time and ambition.'],
     ['Grape', 'A small fruit with a long history.'],
     ['Terroir', 'The taste of one particular hillside.'],
-    ['Harvest (wine)', 'The few busy weeks that decide the vintage.'],
   ],
   campsite: [
     ['Campsite', 'A place set aside for a night outdoors.'],
@@ -329,14 +289,12 @@ export const ARTICLES = {
     ['Tent', 'A house that fits in a rucksack.'],
     ['Campfire', 'Warmth, light and the oldest kind of television.'],
     ['Sleeping bag', 'A quilt you zip yourself into.'],
-    ["S'more", 'Marshmallow, chocolate and biscuit by the fire.'],
   ],
   forest: [
     ['Forest', 'Land ruled by trees, covering a third of the continents.'],
     ['Tree', 'A tall plant with a woody trunk, and a long memory.'],
     ['Old-growth forest', 'Woods that have never been cleared.'],
     ['Mycorrhizal network', 'The fungal threads linking roots underground.'],
-    ['Dendrochronology', 'Reading history in tree rings.'],
     ['Wildfire', 'Destruction, and sometimes renewal.'],
   ],
   lake: [
@@ -344,12 +302,10 @@ export const ARTICLES = {
     ['Limnology', 'The study of lakes and other inland waters.'],
     ['Lake Baikal', 'The oldest and deepest lake on Earth.'],
     ['Great Lakes', 'Five freshwater seas in North America.'],
-    ['Loch Ness Monster', 'A Scottish lake\u2019s shy celebrity.'],
     ['Pond', 'A lake, only smaller and full of frogs.'],
   ],
   mountain: [
     ['Mountain', 'A piece of the Earth that rises above everything nearby.'],
-    ['Mount Everest', 'The highest point on Earth, and still growing.'],
     ['Mountaineering', 'Climbing up because it is there.'],
     ['Glacier', 'A river of ice moving very slowly.'],
     ['Plate tectonics', 'How colliding continents build mountains.'],
@@ -360,7 +316,6 @@ export const ARTICLES = {
     ['Telescope', 'A tube for looking back in time.'],
     ['Astronomy', 'The oldest science, done after dark.'],
     ['Hubble Space Telescope', 'A telescope above the weather.'],
-    ['Galileo Galilei', 'He pointed a spyglass at the sky and got into trouble.'],
     ['Light pollution', 'Why city dwellers see so few stars.'],
   ],
   beach: [
@@ -369,13 +324,11 @@ export const ARTICLES = {
     ['Wind wave', 'How a distant breeze becomes surf.'],
     ['Surfing', 'Standing on a moving wall of water.'],
     ['Seashell', 'The empty home of a sea creature.'],
-    ['Dune', 'A hill of sand built by the wind.'],
   ],
   volcano: [
     ['Volcano', 'An opening where the planet\u2019s insides come out.'],
     ['Lava', 'Molten rock that has reached the open air.'],
     ['Magma', 'Molten rock still waiting underground.'],
-    ['Mount Vesuvius', 'The mountain that buried Pompeii.'],
     ['Ring of Fire', 'The volcanic rim of the Pacific.'],
     ['Supervolcano', 'An eruption big enough to change the climate.'],
   ],
@@ -385,6 +338,5 @@ export const ARTICLES = {
     ['Swamp', 'A forest with wet feet.'],
     ['Bog', 'Spongy ground that keeps things for millennia.'],
     ['Mangrove', 'Trees on stilts at the edge of the sea.'],
-    ['Peat', 'Thousands of years of pressed plants.'],
   ],
 };

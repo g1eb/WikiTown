@@ -31,6 +31,13 @@ export const ARTICLES = {
     ['Croissant', 'Butter, folded into dough again and again.'],
     ["Baker's yeast", 'The tiny fungus that makes dough rise.'],
   ],
+  apartments: [
+    ['Apartment', 'A home with neighbours above, below and beside.'],
+    ['Skyscraper', 'What happens when land costs more than steel.'],
+    ['Elevator', 'The invention that made tall buildings liveable.'],
+    ['Urban planning', 'Deciding where the streets, homes and parks go.'],
+    ['Renting', 'Living somewhere that belongs to someone else.'],
+  ],
   hotel: [
     ['Hotel', 'The business of sleeping somewhere that isn\u2019t home.'],
     ['Inn', 'A bed, a meal and a stable for the horse.'],
@@ -178,6 +185,13 @@ export const ARTICLES = {
     ['Neutering', 'The small operation behind fewer strays.'],
     ['Microchip implant (animal)', 'A rice-sized tag that brings lost pets home.'],
   ],
+  house: [
+    ['House', 'Four walls, a roof and somewhere to keep your things.'],
+    ['Suburb', 'Where the city thins out into gardens and driveways.'],
+    ['Garden', 'A small piece of nature, arranged to taste.'],
+    ['Lawn', 'A carpet of grass that needs a weekly haircut.'],
+    ['Home', 'More than a building: the place you come back to.'],
+  ],
   gym: [
     ['Gym', 'A room full of equipment and good intentions.'],
     ['Gymnasium (ancient Greece)', 'Where athletes trained, and philosophers talked.'],
@@ -317,6 +331,13 @@ export const ARTICLES = {
     ['Wine', 'Grape juice with time and ambition.'],
     ['Grape', 'A small fruit with a long history.'],
     ['Terroir', 'The taste of one particular hillside.'],
+  ],
+  cottage: [
+    ['Cottage', 'A small, snug house, usually far from town.'],
+    ['Thatching', 'A roof of straw or reed, laid layer on layer.'],
+    ['Cottage garden', 'Flowers and vegetables growing in cheerful disorder.'],
+    ['Fireplace', 'The warm centre of a house before radiators.'],
+    ['Vernacular architecture', 'Buildings made by locals from whatever is nearby.'],
   ],
   campsite: [
     ['Campsite', 'A place set aside for a night outdoors.'],

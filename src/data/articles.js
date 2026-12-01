@@ -38,6 +38,13 @@ export const ARTICLES = {
     ['Concierge', 'The person who can get you a table anywhere.'],
     ['Room service', 'Dinner that comes to you, under a silver lid.'],
   ],
+  supermarket: [
+    ['Supermarket', 'A whole high street under one roof.'],
+    ['Grocery store', 'The shop that sells what the kitchen needs.'],
+    ['Organic food', 'Grown with fewer synthetic helpers.'],
+    ['Shopping cart', 'A basket on wheels, invented in 1937.'],
+    ['Self-checkout', 'Unexpected item in the bagging area.'],
+  ],
   coffeeshop: [
     ['Coffee', 'A roasted seed that keeps the world awake.'],
     ['Coffee bean', 'Not a bean at all, but the pit of a cherry.'],
@@ -164,6 +171,13 @@ export const ARTICLES = {
     ['Penicillin', 'The mould that changed medicine.'],
     ['Placebo', 'The pill with nothing in it that sometimes works.'],
   ],
+  vet: [
+    ['Veterinarian', 'The doctor whose patients can\u2019t say where it hurts.'],
+    ['Veterinary medicine', 'Medicine for every species but one.'],
+    ['Pet', 'An animal kept for company, not for work.'],
+    ['Neutering', 'The small operation behind fewer strays.'],
+    ['Microchip implant (animal)', 'A rice-sized tag that brings lost pets home.'],
+  ],
   gym: [
     ['Gym', 'A room full of equipment and good intentions.'],
     ['Gymnasium (ancient Greece)', 'Where athletes trained, and philosophers talked.'],
@@ -198,6 +212,13 @@ export const ARTICLES = {
     ['Playground', 'Swings, slides and scraped knees.'],
     ['Landscape architecture', 'Designing with hills, trees and paths.'],
     ['Picnic', 'A meal that tastes better on a blanket.'],
+  ],
+  dogpark: [
+    ['Dog park', 'A fenced field where dogs set the agenda.'],
+    ['Dog', 'A wolf that moved in and never left.'],
+    ['Dog breed', 'From Chihuahua to Great Dane, all one species.'],
+    ['Dog training', 'Sit, stay and a pocket full of treats.'],
+    ['Fetch (game)', 'Throw, chase, return, repeat.'],
   ],
   station: [
     ['Train station', 'Where the railway meets the town.'],
@@ -241,6 +262,13 @@ export const ARTICLES = {
     ['Tugboat', 'Small, strong boats that push giants around.'],
     ['Tide', 'The sea\u2019s slow breath, pulled by the Moon.'],
   ],
+  marina: [
+    ['Marina', 'A car park for boats, with better views.'],
+    ['Yacht', 'A boat built for pleasure, and sometimes for showing off.'],
+    ['Sailboat', 'Moved by wind and a little geometry.'],
+    ['Sailing', 'Getting somewhere by negotiating with the wind.'],
+    ['Mooring', 'How a boat stays put when nobody is aboard.'],
+  ],
   lighthouse: [
     ['Lighthouse', 'A tower with a lamp, built to be seen from the sea.'],
     ['Fresnel lens', 'The ridged glass that throws light for miles.'],
@@ -276,6 +304,13 @@ export const ARTICLES = {
     ['Captive breeding', 'How zoos help bring species back from the brink.'],
     ['Giraffe', 'The tallest animal on land, with a very long view.'],
   ],
+  aquarium: [
+    ['Public aquarium', 'A zoo for everything that swims.'],
+    ['Marine biology', 'The study of life in salt water.'],
+    ['Coral reef', 'Underwater cities built by tiny animals.'],
+    ['Dolphin', 'A clever, sociable mammal that still breathes air.'],
+    ['Shark', 'Older than trees, and still on patrol.'],
+  ],
   vineyard: [
     ['Vineyard', 'A plantation of grapevines, usually on a sunny slope.'],
     ['Viticulture', 'The science of growing grapes.'],
@@ -310,6 +345,13 @@ export const ARTICLES = {
     ['Glacier', 'A river of ice moving very slowly.'],
     ['Plate tectonics', 'How colliding continents build mountains.'],
     ['Tree line', 'The height at which the forest gives up.'],
+  ],
+  trails: [
+    ['Hiking', 'A long walk, taken on purpose.'],
+    ['Trail', 'A line worn into the land by many feet.'],
+    ['Backpacking (hiking)', 'Carrying your bed and kitchen on your back.'],
+    ['Trail blazing', 'Paint marks that say you are still on the path.'],
+    ['Leave No Trace', 'Seven principles for leaving the wild as you found it.'],
   ],
   observatory: [
     ['Observatory', 'A building made for watching the sky.'],

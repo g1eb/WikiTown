@@ -136,6 +136,13 @@ export const ARTICLES = {
     ['Kindergarten', 'A \u201cgarden for children\u201d, invented in Germany.'],
     ['Homework', 'School that follows you home.'],
   ],
+  university: [
+    ['University', 'Where people go to learn how much is still unknown.'],
+    ['Lecture', 'One person talking, a hundred taking notes.'],
+    ['Professor', 'A teacher who is also expected to discover things.'],
+    ['Academic degree', 'A piece of paper that takes years to earn.'],
+    ['Research', 'Asking a question nobody has answered yet.'],
+  ],
   museum: [
     ['Museum', 'A building for keeping things worth remembering.'],
     ['Curator', 'The person who decides what goes on the wall.'],

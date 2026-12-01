@@ -14,6 +14,7 @@ export const RELATED_SEEDS = {
   exchange: ['Stock exchange', 'Stock market'],
   cemetery: ['Cemetery', 'Burial', 'Gravestone', 'Funeral'],
   school: ['School', 'Teacher', 'Classroom'],
+  university: ['University', 'Higher education', 'Academic degree'],
   museum: ['Museum', 'Curator', 'Exhibition'],
   theater: ['Theater (structure)', 'Theatre', 'Play (theatre)'],
   gallery: ['Art museum', 'Painting', 'Art exhibition', 'Sculpture'],

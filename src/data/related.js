@@ -15,6 +15,8 @@ export const RELATED_SEEDS = {
   cemetery: ['Cemetery', 'Burial', 'Gravestone', 'Funeral'],
   school: ['School', 'Teacher', 'Classroom'],
   university: ['University', 'Higher education', 'Academic degree'],
+  spa: ['Spa', 'Sauna', 'Massage'],
+  festival: ['Festival', 'Music festival', 'Carnival'],
   museum: ['Museum', 'Curator', 'Exhibition'],
   theater: ['Theater (structure)', 'Theatre', 'Play (theatre)'],
   gallery: ['Art museum', 'Painting', 'Art exhibition', 'Sculpture'],

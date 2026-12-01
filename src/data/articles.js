@@ -171,6 +171,13 @@ export const ARTICLES = {
     ['Conducting', 'Leading the music without playing a note.'],
     ['Architectural acoustics', 'Why some halls make music sound better.'],
   ],
+  festival: [
+    ['Festival', 'A few days when ordinary life is put on hold.'],
+    ['Music festival', 'Many bands, one field and not enough showers.'],
+    ['Burning Man', 'A temporary city in the Nevada desert, built to burn.'],
+    ['Carnival', 'Masks, parades and one last party before Lent.'],
+    ['Fireworks', 'Chemistry lessons, performed in the night sky.'],
+  ],
   hospital: [
     ['Hospital', 'How the modern house of healing works.'],
     ['Emergency department', 'The front door for the urgent and unexpected.'],
@@ -205,6 +212,13 @@ export const ARTICLES = {
     ['Strength training', 'Lifting heavy things on purpose.'],
     ['Aerobic exercise', 'Getting the heart and lungs working.'],
     ['Yoga', 'An ancient practice of posture and breath.'],
+  ],
+  spa: [
+    ['Spa', 'A place to do very little, in warm water.'],
+    ['Sauna', 'A hot wooden room, perfected in Finland.'],
+    ['Massage', 'Kneading the knots out of tired muscles.'],
+    ['Hot spring', 'Water heated for free by the Earth itself.'],
+    ['Day spa', 'A few hours of pampering, no overnight bag needed.'],
   ],
   stadium: [
     ['Stadium', 'A field wrapped in tens of thousands of seats.'],

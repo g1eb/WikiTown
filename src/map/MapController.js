@@ -116,6 +116,22 @@ export class MapController {
         const car = { lap: phase };
         add(gsap.to(car, { lap: phase + 1, duration: 9, ease: 'none', repeat: -1, onUpdate: () => n.setAttribute('transform', lapTransform([cx, cy, rx, ry], car.lap)) }));
       }
+      else if (kind === 'flight') {
+        // Take off to the right and fade out, then fade back in on the left and land.
+        gsap.set(n, { transformOrigin: '50% 50%' });
+        add(gsap.timeline({ repeat: -1, delay: 1 + R(), repeatDelay: 1.4 })
+          .to(n, { x: 18, duration: 1.1, ease: 'power2.in' })
+          .to(n, { x: 40, duration: 0.75, ease: 'none' })
+          .to(n, { y: -25, duration: 0.75, ease: 'sine.in' }, '<')
+          .to(n, { rotation: -15, duration: 0.4, ease: 'power1.out' }, '<')
+          .to(n, { opacity: 0, duration: 0.3 }, '>-0.3')
+          .set(n, { x: -36, y: -24, rotation: 8 }, '+=0.8')
+          .to(n, { opacity: 1, duration: 0.3 })
+          .to(n, { x: -14, duration: 1.1, ease: 'none' }, '<')
+          .to(n, { y: 0, duration: 1.1, ease: 'sine.out' }, '<')
+          .to(n, { rotation: 0, duration: 0.5, ease: 'power1.out' }, '>-0.5')
+          .to(n, { x: 0, duration: 1.2, ease: 'power2.out' }));
+      }
       else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
       else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
       else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));

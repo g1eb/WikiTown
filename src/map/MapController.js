@@ -4,7 +4,8 @@ import { DIM_STRENGTH, SELECT_ZOOM, SHEET_OPEN, SHEET_PEEK, ZOOM_IN_LIMIT, ZOOM_
 import { BOUNDS, BY_ID, CENTER, NEIGHBORS, POS } from './geometry.js';
 import { D, idleMotionOn } from './motion.js';
 
-const DEFAULT_FOCUS = 'market';
+// Where the arrow keys start: the Town Square.
+const DEFAULT_FOCUS = 'plaza';
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 // Drives the town map's SVG directly: camera, selection, hover, dragging,
@@ -74,6 +75,7 @@ export class MapController {
     s[f]('focus', this.focus);
     s[f]('blur', this.hideRing);
     window[f]('resize', this.refit);
+    window[f]('keydown', this.pageKey);
     for (const E of Object.values(this.el)) {
       E.o[f]('pointerenter', E.enter);
       E.o[f]('pointerleave', E.leave);
@@ -317,6 +319,19 @@ export class MapController {
     const id = this.focusId || DEFAULT_FOCUS;
     this.ax = POS[id].x;
     this.setFocus(id);
+  };
+
+  // Arrow keys pressed before anything on the page has focus (a fresh visit,
+  // or after clicking empty space) are taken as wanting to walk the map: move
+  // focus to the map, which starts at the Town Square or the last place visited.
+  pageKey = (e) => {
+    if (!ARROWS[e.key] || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== document.documentElement) return;
+    if (document.querySelector('[role="dialog"]')) return;
+    e.preventDefault();
+    this.svg.focus({ preventScroll: true });
+    if (!this.kbLabel) this.key(e);
   };
 
   key = (e) => {

@@ -26,6 +26,18 @@ for (const t of TILES) {
   NEIGHBORS[t.id] = DIRECTIONS.map(([dq, dr]) => at[(t.q + dq) + ',' + (t.r + dr)]).filter(Boolean);
 }
 
+// A place with no adjacent tiles (out at sea) is linked to the tiles two steps
+// away, in both directions, so that the arrow keys can still reach and leave it.
+const hexDistance = (a, b) => Math.max(Math.abs(a.q - b.q), Math.abs(a.r - b.r), Math.abs(a.q + a.r - b.q - b.r));
+for (const t of TILES) {
+  if (NEIGHBORS[t.id].length > 0) continue;
+  for (const other of TILES) {
+    if (hexDistance(t, other) !== 2) continue;
+    NEIGHBORS[t.id].push(other.id);
+    NEIGHBORS[other.id].push(t.id);
+  }
+}
+
 const xs = TILES.map((t) => POS[t.id].x);
 const ys = TILES.map((t) => POS[t.id].y);
 export const BOUNDS = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };

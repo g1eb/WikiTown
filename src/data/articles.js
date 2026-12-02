@@ -52,6 +52,13 @@ export const ARTICLES = {
     ['Concierge', 'The person who can get you a table anywhere.'],
     ['Room service', 'Dinner that comes to you, under a silver lid.'],
   ],
+  casino: [
+    ['Casino', 'A palace of chance, where the odds favour the owner.'],
+    ['Roulette', 'A little ball, a spinning wheel and a held breath.'],
+    ['Slot machine', 'Pull, spin, hope, repeat.'],
+    ['Poker', 'Cards, chips and a straight face.'],
+    ['Probability', 'The maths that explains why the house wins.'],
+  ],
   supermarket: [
     ['Supermarket', 'A whole high street under one roof.'],
     ['Grocery store', 'The shop that sells what the kitchen needs.'],
@@ -297,6 +304,13 @@ export const ARTICLES = {
     ['Pit stop', 'Four tyres changed in about two seconds.'],
     ['Racing flags', 'A language of colours, ending in black and white.'],
   ],
+  amusement: [
+    ['Amusement park', 'A place built for nothing but fun.'],
+    ['Roller coaster', 'Gravity, turned into a thrill.'],
+    ['Ferris wheel', 'A slow circle with the best view in town.'],
+    ['Carousel', 'Painted horses that go round to music.'],
+    ['Cotton candy', 'Spun sugar, invented by a dentist.'],
+  ],
   pool: [
     ['Swimming pool', 'A box of water, from Roman baths to back gardens.'],
     ['Competitive swimming', 'Racing through water against the clock.'],
@@ -338,6 +352,13 @@ export const ARTICLES = {
     ['Internal combustion engine', 'Thousands of tiny explosions a minute.'],
     ['Auto mechanic', 'A doctor for engines, brakes and gearboxes.'],
     ['Electric car', 'A battery on wheels, quiet and quick.'],
+  ],
+  gasstation: [
+    ['Filling station', 'Where cars stop for a drink.'],
+    ['Gasoline', 'Refined oil, sold by the litre or the gallon.'],
+    ['Gasoline pump', 'The machine that measures every drop.'],
+    ['Convenience store', 'Open late, with a little of everything.'],
+    ['Charging station', 'The filling station for cars with plugs.'],
   ],
   power: [
     ['Power station', 'An industrial plant with one product: electricity.'],
@@ -388,12 +409,26 @@ export const ARTICLES = {
     ['Space exploration', 'Leaving home to see what is out there.'],
     ['Satellite', 'A machine that keeps falling around the Earth.'],
   ],
+  oilrig: [
+    ['Oil platform', 'A workplace on stilts in the open sea.'],
+    ['Petroleum', 'Ancient sea life, turned to oil over millions of years.'],
+    ['Offshore drilling', 'Reaching oil that lies beneath the ocean floor.'],
+    ['Oil refinery', 'Where crude oil is split into useful parts.'],
+    ['Fossil fuel', 'Energy from the deep past, with a cost today.'],
+  ],
   lighthouse: [
     ['Lighthouse', 'A tower with a lamp, built to be seen from the sea.'],
     ['Fresnel lens', 'The ridged glass that throws light for miles.'],
     ['Lighthouse keeper', 'A lonely job, now mostly automated.'],
     ['Lighthouse of Alexandria', 'A wonder of the ancient world.'],
     ['Foghorn', 'A warning you hear when you cannot see.'],
+  ],
+  bridge: [
+    ['Bridge', 'A way across, where there was none.'],
+    ['Tunnel', 'The shortest way through a mountain.'],
+    ['Suspension bridge', 'A road hung from cables, light and very long.'],
+    ['Arch bridge', 'The Roman answer to a river, still standing.'],
+    ['Civil engineering', 'The craft behind roads, bridges and dams.'],
   ],
   radio: [
     ['Radio masts and towers', 'The tall, thin structures that hold antennas up.'],

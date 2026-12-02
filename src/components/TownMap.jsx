@@ -1,10 +1,12 @@
 import { memo, useEffect, useRef } from 'react';
 import { ART } from '../data/art.js';
-import { DISTRICTS, TILES } from '../data/tiles.js';
+import { DISTRICTS, OFFSHORE, TILES } from '../data/tiles.js';
 import { hexPoints, POS } from '../map/geometry.js';
 import { MapController } from '../map/MapController.js';
 
 const INK = '#4b3a2e';
+// Offshore places stand in open water, so they get no beach or shallows.
+const ON_LAND = TILES.filter((t) => !OFFSHORE.includes(t.id));
 const at = (id) => `translate(${POS[id].x.toFixed(1)} ${POS[id].y.toFixed(1)})`;
 
 // The drawing itself. It never re-renders: after the first paint the
@@ -31,12 +33,12 @@ const TownSvg = memo(function TownSvg({ svgRef }) {
       <g data-world="">
         {/* Shallow water and beach around the island */}
         <g>
-          {TILES.map((t) => (
+          {ON_LAND.map((t) => (
             <polygon key={t.id} points={hexPoints(70)} transform={at(t.id)} fill="#b4e4e6" stroke="#b4e4e6" strokeWidth={26} strokeLinejoin="round" />
           ))}
         </g>
         <g>
-          {TILES.map((t) => (
+          {ON_LAND.map((t) => (
             <polygon key={t.id} points={hexPoints(70)} transform={at(t.id)} fill="#f6e7b8" stroke="#f6e7b8" strokeWidth={10} strokeLinejoin="round" />
           ))}
         </g>

@@ -22,6 +22,7 @@ export const TILES = [
   T('bakery', 'Bakery', 'commerce', -2, 0, 'Bakeries', 'Bakery', 'Flour, water, heat and a very early alarm clock.'),
   T('apartments', 'Apartments', 'commerce', -1, 0, 'Housing', 'Apartment', 'Stacked homes, shared walls and a view over the rooftops.'),
   T('hotel', 'Hotel', 'commerce', 2, 0, 'Hotels', 'Hotel', 'A bed for travellers, from roadside inns to grand lobbies.'),
+  T('casino', 'Casino', 'commerce', 1, 4, 'Gambling', 'Casino', 'Bright lights, spinning wheels and very long odds.'),
   T('supermarket', 'Supermarket', 'commerce', 1, 1, 'Supermarkets', 'Supermarket', 'Aisles of everything, and a trolley with one wonky wheel.'),
   T('arcade', 'Arcade', 'commerce', 2, 1, 'Video games', 'Amusement arcade', 'Flashing screens, high scores and a pocket full of coins.'),
   T('coffeeshop', 'Coffee Shop', 'commerce', 1, 0, 'Coffee brands', 'Coffee', 'Beans, brands and a paper cup with your name spelled wrong.'),
@@ -57,12 +58,14 @@ export const TILES = [
   T('spa', 'Spa', 'health', -1, 1, 'Spas', 'Spa', 'Steam, warm stones and permission to do nothing.'),
   T('stadium', 'Stadium', 'health', 0, 2, 'Stadiums', 'Stadium', 'Floodlights, chants and ninety minutes of hope.'),
   T('racetrack', 'Racetrack', 'health', 0, 3, 'Motorsport venues', 'Race track', 'Fast laps, pit stops and a chequered flag at the end.'),
+  T('amusement', 'Amusement Park', 'health', 1, 3, 'Amusement parks', 'Amusement park', 'Screams from the roller coaster and sugar on a stick.'),
   T('pool', 'Swimming Pool', 'health', -1, 2, 'Swimming pools', 'Swimming pool', 'Lanes, lengths and the smell of chlorine.'),
   T('park', 'Park', 'health', -1, 3, 'Parks', 'Park', 'Benches, fountains and a patch of green to breathe in.'),
   T('dogpark', 'Dog Park', 'health', -2, 4, 'Dogs', 'Dog park', 'Off the lead at last: sticks, sniffs and new friends.'),
   T('station', 'Train Station', 'industry', 3, 1, 'Railway stations', 'Train station', 'Platforms, timetables and the romance of departures.'),
-  T('factory', 'Factory', 'industry', 4, 0, 'Manufacturing plants', 'Factory', 'Assembly lines and the machines that made the modern world.'),
+  T('factory', 'Factory', 'industry', 4, 2, 'Manufacturing plants', 'Factory', 'Assembly lines and the machines that made the modern world.'),
   T('garage', 'Garage', 'industry', 3, 0, 'Cars', 'Automobile repair shop', 'Oily rags, a car on the lift and a radio playing somewhere.'),
+  T('gasstation', 'Gas Station', 'industry', 4, 0, 'Filling stations', 'Filling station', 'Pumps, a bright canopy and snacks for the road.'),
   T('power', 'Power Plant', 'industry', 5, -1, 'Power stations', 'Power station', 'Where the town\u2019s electricity begins.'),
   T('recycling', 'Recycling Center', 'industry', 5, -2, 'Recycling', 'Recycling', 'Sorted bins, busy lorries and a reservoir next door.'),
   T('airport', 'Airport', 'industry', 5, 0, 'Airports', 'Airport', 'Runways, control towers and the miracle of flight.'),
@@ -70,7 +73,9 @@ export const TILES = [
   T('harbor', 'Harbor', 'industry', 1, 2, 'Ports and harbours', 'Harbor', 'Boats come and go; the sea brings the world to town.'),
   T('marina', 'Marina', 'industry', 2, 2, 'Marinas', 'Marina', 'Masts, moorings and boats that are mostly for fun.'),
   T('spaceport', 'Spaceport', 'industry', 3, 2, 'Spaceflight', 'Spaceport', 'A rocket on the pad and a very long countdown.'),
-  T('lighthouse', 'Lighthouse', 'industry', 1, 3, 'Lighthouses', 'Lighthouse', 'One patient light against a lot of dark water.'),
+  T('oilrig', 'Oil Platform', 'industry', 3, 4, 'Oil platforms', 'Oil platform', 'A steel island far from shore, drilling under the seabed.'),
+  T('lighthouse', 'Lighthouse', 'industry', 2, 3, 'Lighthouses', 'Lighthouse', 'One patient light against a lot of dark water.'),
+  T('bridge', 'Bridge', 'industry', -3, -3, 'Bridges', 'Bridge', 'A stone span over the gorge, then straight into the mountain.'),
   T('radio', 'Radio Tower', 'industry', 4, -1, 'Broadcasting', 'Radio masts and towers', 'Invisible waves carrying voices over the hills.'),
   T('farm', 'Farm', 'nature', -4, 2, 'Farms', 'Farm', 'Barns, fields and where breakfast actually comes from.'),
   T('windmill', 'Windmill', 'nature', -5, 2, 'Windmills', 'Windmill', 'Turning wind into flour, one slow rotation at a time.'),
@@ -89,3 +94,6 @@ export const TILES = [
   T('volcano', 'Volcano', 'nature', -2, -4, 'Volcanoes', 'Volcano', 'The town\u2019s grumpiest neighbour.'),
   T('wetland', 'Wetland', 'nature', -5, 1, 'Wetlands', 'Wetland', 'Reeds, herons and ground that can\u2019t make up its mind.'),
 ];
+
+// Places out at sea: drawn without a beach, one tile clear of the island.
+export const OFFSHORE = ['oilrig'];

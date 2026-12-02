@@ -1,5 +1,9 @@
 # WikiTown
 
+[![The WikiTown map: an island of colourful hexagonal tiles, each showing a place in town](public/social-preview.png)](https://wikitown.info/)
+
+**Live at [wikitown.info](https://wikitown.info/).**
+
 ## Concept
 
 WikiTown lets people explore Wikipedia by wandering a small illustrated town of hexagonal tiles instead of searching. Clicking a place, such as the bank, centers and enlarges that tile, dims the rest, and opens a sidebar of related article links that lead to Wikipedia.

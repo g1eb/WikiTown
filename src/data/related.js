@@ -51,6 +51,7 @@ export const RELATED_SEEDS = {
   garage: ['Automobile repair shop', 'Car', 'Auto mechanic'],
   bridge: ['Bridge', 'Tunnel', 'Civil engineering'],
   dam: ['Hydropower', 'Water turbine', 'Hydraulic engineering', 'Megaproject', 'Water supply'],
+  cave: ['Cave', 'Speleology', 'Karst', 'Stalactite'],
   gasstation: ['Filling station', 'Gasoline', 'Convenience store'],
   oilrig: ['Oil platform', 'Offshore drilling', 'Petroleum'],
   casino: ['Casino', 'Roulette', 'Poker'],

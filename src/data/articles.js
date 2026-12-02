@@ -507,6 +507,13 @@ export const ARTICLES = {
     ['Mycorrhizal network', 'The fungal threads linking roots underground.'],
     ['Wildfire', 'Destruction, and sometimes renewal.'],
   ],
+  cave: [
+    ['Cave', 'A hole in the hill, with more hill inside.'],
+    ['Stalactite', 'Stone that drips from the ceiling, very slowly.'],
+    ['Speleology', 'The science of going underground on purpose.'],
+    ['Karst', 'Landscape that water has quietly dissolved.'],
+    ['Cave painting', 'The oldest art gallery, lit by a torch.'],
+  ],
   lake: [
     ['Lake', 'A body of water with land all the way round.'],
     ['Limnology', 'The study of lakes and other inland waters.'],

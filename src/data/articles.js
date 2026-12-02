@@ -430,6 +430,13 @@ export const ARTICLES = {
     ['Arch bridge', 'The Roman answer to a river, still standing.'],
     ['Civil engineering', 'The craft behind roads, bridges and dams.'],
   ],
+  dam: [
+    ['Dam', 'A wall built to argue with a river.'],
+    ['Reservoir', 'A lake made on purpose, kept for a dry day.'],
+    ['Hydroelectricity', 'Falling water, turned into light switches.'],
+    ['Arch dam', 'A curve of concrete that leans on the canyon walls.'],
+    ['Spillway', 'The way out for when the lake has had enough.'],
+  ],
   radio: [
     ['Radio masts and towers', 'The tall, thin structures that hold antennas up.'],
     ['Radio', 'Voices and music carried on invisible waves.'],

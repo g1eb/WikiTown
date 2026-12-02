@@ -76,6 +76,7 @@ export const TILES = [
   T('oilrig', 'Oil Platform', 'industry', 3, 4, 'Oil platforms', 'Oil platform', 'A steel island far from shore, drilling under the seabed.'),
   T('lighthouse', 'Lighthouse', 'industry', 1, 4, 'Lighthouses', 'Lighthouse', 'One patient light against a lot of dark water.'),
   T('bridge', 'Bridge', 'industry', -3, -3, 'Bridges', 'Bridge', 'A stone span over the gorge, then straight into the mountain.'),
+  T('dam', 'Dam', 'industry', -5, -1, 'Dams', 'Dam', 'A curve of concrete holding back a whole lake.'),
   T('radio', 'Radio Tower', 'industry', 4, -1, 'Broadcasting', 'Radio masts and towers', 'Invisible waves carrying voices over the hills.'),
   T('farm', 'Farm', 'nature', -4, 2, 'Farms', 'Farm', 'Barns, fields and where breakfast actually comes from.'),
   T('windmill', 'Windmill', 'nature', -5, 2, 'Windmills', 'Windmill', 'Turning wind into flour, one slow rotation at a time.'),

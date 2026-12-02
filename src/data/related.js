@@ -50,6 +50,7 @@ export const RELATED_SEEDS = {
   temple: ['Temple', 'Mosque', 'Synagogue', 'Hindu temple', 'Buddhist temple'],
   garage: ['Automobile repair shop', 'Car', 'Auto mechanic'],
   bridge: ['Bridge', 'Tunnel', 'Civil engineering'],
+  dam: ['Hydropower', 'Water turbine', 'Hydraulic engineering', 'Megaproject', 'Water supply'],
   gasstation: ['Filling station', 'Gasoline', 'Convenience store'],
   oilrig: ['Oil platform', 'Offshore drilling', 'Petroleum'],
   casino: ['Casino', 'Roulette', 'Poker'],

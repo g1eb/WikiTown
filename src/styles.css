@@ -55,6 +55,41 @@ a:hover { color: var(--link-hover); }
 .btn-close { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid var(--paper-line); background: #fff; color: var(--ink); font: 800 18px var(--body); cursor: pointer; }
 .btn-close:hover { background: var(--highlight); }
 
+/* ---- Find a place (a round button on narrow screens that opens across the header) */
+
+.header { position: relative; }
+.search { position: relative; display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: 220px; height: 44px; padding: 0 14px; background: #fff; border: 2px solid var(--paper-line); border-radius: 999px; color: var(--ink-faint); }
+.search:focus-within { border-color: var(--ink); color: var(--ink); }
+.search-icon { flex: none; }
+.search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: none; outline: none; background: none; font: 700 16px var(--body); color: var(--ink); }
+.search input::placeholder { color: var(--ink-faint); font-weight: 600; }
+.search.over-header { position: absolute; left: 10px; right: 10px; top: 50%; width: auto; transform: translateY(-50%); z-index: 2; box-shadow: 0 0 0 12px var(--paper); }
+.search-toggle { width: 44px; height: 44px; flex: none; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 2px solid var(--paper-line); background: #fff; color: var(--ink); cursor: pointer; }
+.search-toggle:hover { background: var(--highlight); }
+.search-close { flex: none; width: 32px; height: 32px; margin-right: -8px; border: none; border-radius: 50%; background: none; color: var(--ink); font: 800 15px var(--body); cursor: pointer; }
+.search-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; min-width: 300px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 var(--ink); z-index: 5; }
+.search-results li { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 10px; font: 800 15px var(--body); color: var(--ink); white-space: nowrap; cursor: pointer; }
+.search-results li.active { background: var(--highlight); }
+.search-results li small { margin-left: auto; padding-left: 10px; font: 600 12px var(--body); color: var(--ink-faint); white-space: nowrap; }
+.search-results li.none { font-weight: 600; color: var(--ink-soft); cursor: default; }
+.search.over-header .search-results { min-width: 0; }
+
+/* Phones: tighten the header so the logo, search button and both actions fit on one line. */
+@media (max-width: 760px) {
+  .header { gap: 6px; padding: 8px 10px; }
+  .brand { gap: 6px; }
+  .brand h1 { font-size: 21px; }
+  .header .btn-primary { padding: 9px 13px; white-space: nowrap; }
+  .header .btn-link { padding: 10px 2px; }
+}
+@media (max-width: 370px) {
+  .brand-hex { display: none; }
+}
+@media (max-width: 340px) {
+  .brand h1 { font-size: 18px; }
+}
+.search-results .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; box-sizing: border-box; }
+
 /* ---- Sidebar (bottom sheet on narrow screens) */
 
 .side { background: var(--paper); box-sizing: border-box; }

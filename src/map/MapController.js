@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { lapTransform } from '../data/art.js';
 import { DISTRICTS, SIZE, TILES } from '../data/tiles.js';
 import { DIM_STRENGTH, SELECT_ZOOM, SHEET_OPEN, SHEET_PEEK, ZOOM_IN_LIMIT, ZOOM_OUT_LIMIT, ZOOM_STEP } from '../config.js';
 import { BOUNDS, BY_ID, CENTER, NEIGHBORS, POS } from './geometry.js';
@@ -107,6 +108,12 @@ export class MapController {
             { y: -14, opacity: 0, scale: 1.4, duration: 2.7, delay: i * 0.9, ease: 'none', repeat: -1 })));
       } else if (kind === 'bob') add(gsap.to(n, { y: 1.6, rotation: 2.5, transformOrigin: '50% 100%', duration: 1.4 + R(), ...yoyo }));
       else if (kind === 'spin') add(gsap.fromTo(n, { rotation: 20, transformOrigin: '50% 50%' }, { rotation: 380, transformOrigin: '50% 50%', duration: 11, repeat: -1, ease: 'none' }));
+      else if (kind === 'lap') {
+        // Drive round an oval: data-lap holds its centre, radii and starting phase.
+        const [cx, cy, rx, ry, phase] = n.getAttribute('data-lap').split(' ').map(Number);
+        const car = { lap: phase };
+        add(gsap.to(car, { lap: phase + 1, duration: 9, ease: 'none', repeat: -1, onUpdate: () => n.setAttribute('transform', lapTransform([cx, cy, rx, ry], car.lap)) }));
+      }
       else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
       else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
       else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));

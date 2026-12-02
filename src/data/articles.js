@@ -24,6 +24,13 @@ export const ARTICLES = {
     ['Barista', 'The person between you and your morning.'],
     ['Latte art', 'Drawing in milk foam, briefly.'],
   ],
+  bar: [
+    ['Bar (establishment)', 'A counter, some stools and the evening ahead.'],
+    ['Pub', 'The neighbourhood living room, with taps.'],
+    ['Cocktail', 'Spirits, ice and a little showmanship.'],
+    ['Beer', 'One of the oldest drinks people have ever made.'],
+    ['Bartender', 'Mixer of drinks and keeper of secrets.'],
+  ],
   bakery: [
     ['Bakery', 'The shop that smells better than any other.'],
     ['Bread', 'Flour and water, and ten thousand years of practice.'],
@@ -65,6 +72,20 @@ export const ARTICLES = {
     ['Local government', 'The level that fixes the potholes.'],
     ['Town meeting', 'Democracy with everyone in one room.'],
     ['Election', 'Counting hands, slips of paper or clicks.'],
+  ],
+  plaza: [
+    ['Town square', 'The open space where a town meets itself.'],
+    ['Public space', 'Places that belong to everyone and to no one.'],
+    ['Fountain', 'Water put to work as decoration.'],
+    ['Agora', 'The ancient Greek square for trade and debate.'],
+    ['Bulletin board', 'Lost cats, guitar lessons and this week\u2019s events.'],
+  ],
+  community: [
+    ['Community centre', 'A building that belongs to the whole neighbourhood.'],
+    ['Volunteering', 'Giving time, the one thing everyone has.'],
+    ['After-school activity', 'What happens between the last bell and dinner.'],
+    ['Adult education', 'Proof that school is not only for children.'],
+    ['Senior center', 'Company, classes and a good cup of tea.'],
   ],
   bank: [
     ['Bank', 'What a bank is, and how it makes money from money.'],

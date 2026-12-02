@@ -108,6 +108,8 @@ export class MapController {
             { y: -14, opacity: 0, scale: 1.4, duration: 2.7, delay: i * 0.9, ease: 'none', repeat: -1 })));
       } else if (kind === 'bob') add(gsap.to(n, { y: 1.6, rotation: 2.5, transformOrigin: '50% 100%', duration: 1.4 + R(), ...yoyo }));
       else if (kind === 'spin') add(gsap.fromTo(n, { rotation: 20, transformOrigin: '50% 50%' }, { rotation: 380, transformOrigin: '50% 50%', duration: 11, repeat: -1, ease: 'none' }));
+      else if (kind === 'wag') add(gsap.fromTo(n, { rotation: -16, transformOrigin: '100% 100%' }, { rotation: 16, transformOrigin: '100% 100%', duration: 0.24, ...yoyo }));
+      else if (kind === 'peek') add(gsap.fromTo(n, { y: 0 }, { y: 9, duration: 0.7, ease: 'power1.inOut', yoyo: true, repeat: -1, repeatDelay: 2.4, delay: 2 + R() }));
       else if (kind === 'lap') {
         // Drive round an oval: data-lap holds its centre, radii and starting phase.
         const [cx, cy, rx, ry, phase] = n.getAttribute('data-lap').split(' ').map(Number);

@@ -22,6 +22,7 @@ export default function PlaceSearch({ narrow, onPick }) {
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(false); // narrow screens only
   const input = useRef(null);
+  const box = useRef(null);
   const listId = useId();
   const results = findPlaces(query);
   const showList = query.trim() !== '';
@@ -53,6 +54,20 @@ export default function PlaceSearch({ narrow, onPick }) {
     input.current?.blur();
   };
 
+  // Close when a press lands anywhere outside the box. This is used rather
+  // than the input losing focus: on phones, tapping a result can take focus
+  // away from the input first, and closing at that moment would remove the
+  // result before the tap reached it.
+  const isOpen = expanded || query !== '';
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onPress = (e) => {
+      if (!box.current?.contains(e.target)) close();
+    };
+    document.addEventListener('pointerdown', onPress, true);
+    return () => document.removeEventListener('pointerdown', onPress, true);
+  }, [isOpen]);
+
   const pick = (tile) => {
     close();
     onPick(tile.id);
@@ -80,7 +95,12 @@ export default function PlaceSearch({ narrow, onPick }) {
   }
 
   return (
-    <div className={narrow ? 'search over-header' : 'search'} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}>
+    <div
+      ref={box}
+      className={narrow ? 'search over-header' : 'search'}
+      // Focus moved on to another control, for example with Tab.
+      onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close(); }}
+    >
       <SearchIcon />
       <input
         ref={input}
@@ -109,7 +129,9 @@ export default function PlaceSearch({ narrow, onPick }) {
               aria-selected={i === active}
               className={i === active ? 'active' : undefined}
               onPointerDown={(e) => e.preventDefault()} // keep focus in the box
-              onPointerEnter={() => setActive(i)}
+              // Highlight under the mouse only: a hover effect that changes the
+              // page can make a phone treat the first tap as a hover, not a click.
+              onPointerMove={(e) => { if (e.pointerType === 'mouse' && i !== active) setActive(i); }}
               onClick={() => pick(t)}
             >
               <span className="dot" style={{ background: DISTRICTS[t.district].ground, borderColor: DISTRICTS[t.district].edge }} />

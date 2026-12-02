@@ -89,6 +89,7 @@ function EmptyState({ narrow }) {
               <span><kbd>Enter</kbd>visit</span>
               <span><kbd>Esc</kbd>back to map</span>
               <span><kbd>+ −</kbd>zoom</span>
+              <span><kbd>/</kbd>find a place</span>
             </div>
           </div>
         </>

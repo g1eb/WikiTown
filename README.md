@@ -48,7 +48,7 @@ It lists each title that no longer exists, redirects elsewhere, is a disambiguat
 - Click or tap a place to open it; drag to pan.
 - Zoom with the mouse wheel, a trackpad or two-finger pinch, the on-screen buttons, or the `+`, `-` and `0` keys.
 - Arrow keys move between neighbouring places, Enter opens one and Escape returns to the map.
-- "Find a place" in the header jumps to a place by name. On phones it is the round magnifier button.
+- "Find a place" in the header jumps to a place by name. On phones it is the round magnifier button. Pressing `/` puts the cursor in it.
 - Each place has its own link, such as `/#lighthouse`, and the browser's Back and Forward buttons retrace the route.
 
 ## Live reading lists

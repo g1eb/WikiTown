@@ -30,6 +30,22 @@ export default function PlaceSearch({ narrow, onPick }) {
     if (narrow && expanded) input.current?.focus();
   }, [narrow, expanded]);
 
+  // "/" anywhere on the page jumps to the box, unless something is being typed
+  // elsewhere or a dialog is open.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== '/' || e.altKey || e.ctrlKey || e.metaKey) return;
+      const el = document.activeElement;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      e.preventDefault();
+      setExpanded(true);
+      input.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   const close = () => {
     setQuery('');
     setActive(0);

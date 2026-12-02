@@ -346,6 +346,13 @@ export const ARTICLES = {
     ['Mass production', 'Thousands of the same thing, cheaply.'],
     ['Automation', 'Teaching machines to mind themselves.'],
   ],
+  mine: [
+    ['Mining', 'Digging for what the ground keeps to itself.'],
+    ['Ore', 'Rock worth the trouble of crushing.'],
+    ['Mineral', 'Nature\u2019s crystals, each with its own recipe.'],
+    ['Geology', 'Reading the Earth\u2019s diary, layer by layer.'],
+    ['Gemstone', 'A pebble that got lucky.'],
+  ],
   garage: [
     ['Automobile repair shop', 'Where cars go when they make that noise.'],
     ['Car', 'Four wheels and an engine that changed the world.'],

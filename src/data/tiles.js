@@ -63,7 +63,7 @@ export const TILES = [
   T('park', 'Park', 'health', -1, 3, 'Parks', 'Park', 'Benches, fountains and a patch of green to breathe in.'),
   T('dogpark', 'Dog Park', 'health', -2, 4, 'Dogs', 'Dog park', 'Off the lead at last: sticks, sniffs and new friends.'),
   T('station', 'Train Station', 'industry', 3, 1, 'Railway stations', 'Train station', 'Platforms, timetables and the romance of departures.'),
-  T('factory', 'Factory', 'industry', 4, 2, 'Manufacturing plants', 'Factory', 'Assembly lines and the machines that made the modern world.'),
+  T('factory', 'Factory', 'industry', 5, -3, 'Manufacturing plants', 'Factory', 'Assembly lines and the machines that made the modern world.'),
   T('garage', 'Garage', 'industry', 3, 0, 'Cars', 'Automobile repair shop', 'Oily rags, a car on the lift and a radio playing somewhere.'),
   T('gasstation', 'Gas Station', 'industry', 4, 0, 'Filling stations', 'Filling station', 'Pumps, a bright canopy and snacks for the road.'),
   T('power', 'Power Plant', 'industry', 5, -1, 'Power stations', 'Power station', 'Where the town\u2019s electricity begins.'),

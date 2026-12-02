@@ -59,6 +59,13 @@ export const ARTICLES = {
     ['Shopping cart', 'A basket on wheels, invented in 1937.'],
     ['Self-checkout', 'Unexpected item in the bagging area.'],
   ],
+  arcade: [
+    ['Amusement arcade', 'A dark room full of bright machines.'],
+    ['Video game', 'Play you can pause, save and try again.'],
+    ['Pinball', 'A steel ball, two flippers and a lot of noise.'],
+    ['Video game console', 'The box that brought the arcade home.'],
+    ['Esports', 'Video games played for crowds and prizes.'],
+  ],
   coffeeshop: [
     ['Coffee', 'A roasted seed that keeps the world awake.'],
     ['Coffee bean', 'Not a bean at all, but the pit of a cherry.'],
@@ -129,12 +136,26 @@ export const ARTICLES = {
     ['Fire hydrant', 'The water supply waiting on the pavement.'],
     ['Smoke detector', 'The small alarm on the ceiling that saves lives.'],
   ],
+  monument: [
+    ['Monument', 'Something built so that people remember.'],
+    ['Statue', 'A person or creature caught in stone or metal.'],
+    ['Memorial', 'A place to stand still and think of someone.'],
+    ['Obelisk', 'A tall stone needle, first raised in Egypt.'],
+    ['Seven Wonders of the Ancient World', 'The original must-see list, with one still standing.'],
+  ],
   church: [
     ['Church (building)', 'A house built for Christian worship.'],
     ['Cathedral', 'The bishop\u2019s church, often the biggest in town.'],
     ['Gothic architecture', 'Pointed arches reaching for the sky.'],
     ['Stained glass', 'Stories told in coloured light.'],
     ['Pipe organ', 'A whole orchestra played by one person.'],
+  ],
+  temple: [
+    ['Temple', 'A building set apart for worship, in many faiths.'],
+    ['Mosque', 'A place of prayer for Muslims, facing Mecca.'],
+    ['Synagogue', 'A Jewish house of prayer, study and gathering.'],
+    ['Hindu temple', 'A home for a deity, rich with carving and colour.'],
+    ['Buddhist temple', 'A place for meditation, teaching and quiet.'],
   ],
   cemetery: [
     ['Cemetery', 'Where a town remembers its dead.'],
@@ -164,6 +185,20 @@ export const ARTICLES = {
     ['Academic degree', 'A piece of paper that takes years to earn.'],
     ['Research', 'Asking a question nobody has answered yet.'],
   ],
+  laboratory: [
+    ['Laboratory', 'A room built for finding things out.'],
+    ['Scientific method', 'Guess, test, check and be ready to be wrong.'],
+    ['Chemistry', 'What stuff is made of, and how it changes.'],
+    ['Microscope', 'A window onto the very small.'],
+    ['Experiment', 'Asking nature a question and waiting for the answer.'],
+  ],
+  castle: [
+    ['Castle', 'A fortified home for a lord and his soldiers.'],
+    ['Middle Ages', 'A thousand years between Rome and the Renaissance.'],
+    ['Knight', 'A mounted warrior in armour, bound by an oath.'],
+    ['Moat', 'A ditch of water that keeps visitors at a distance.'],
+    ['Siege', 'Waiting outside the walls until someone gives up.'],
+  ],
   museum: [
     ['Museum', 'A building for keeping things worth remembering.'],
     ['Curator', 'The person who decides what goes on the wall.'],
@@ -177,6 +212,13 @@ export const ARTICLES = {
     ['Theatre of ancient Greece', 'Masks, a chorus and the first tragedies.'],
     ['Proscenium', 'The picture frame around the stage.'],
     ['Stagecraft', 'Lights, sets and everything behind the curtain.'],
+  ],
+  cinema: [
+    ['Movie theater', 'A room where strangers watch the same dream.'],
+    ['Film', 'Still pictures shown fast enough to move.'],
+    ['Animation', 'Drawings brought to life, a frame at a time.'],
+    ['Film director', 'The person who decides what the camera sees.'],
+    ['Popcorn', 'A seed that explodes into a snack.'],
   ],
   gallery: [
     ['Art museum', 'A building made for looking at pictures.'],
@@ -290,6 +332,13 @@ export const ARTICLES = {
     ['Mass production', 'Thousands of the same thing, cheaply.'],
     ['Automation', 'Teaching machines to mind themselves.'],
   ],
+  garage: [
+    ['Automobile repair shop', 'Where cars go when they make that noise.'],
+    ['Car', 'Four wheels and an engine that changed the world.'],
+    ['Internal combustion engine', 'Thousands of tiny explosions a minute.'],
+    ['Auto mechanic', 'A doctor for engines, brakes and gearboxes.'],
+    ['Electric car', 'A battery on wheels, quiet and quick.'],
+  ],
   power: [
     ['Power station', 'An industrial plant with one product: electricity.'],
     ['Electricity generation', 'Turning motion, heat or light into current.'],
@@ -331,6 +380,13 @@ export const ARTICLES = {
     ['Sailboat', 'Moved by wind and a little geometry.'],
     ['Sailing', 'Getting somewhere by negotiating with the wind.'],
     ['Mooring', 'How a boat stays put when nobody is aboard.'],
+  ],
+  spaceport: [
+    ['Spaceport', 'An airport for leaving the planet.'],
+    ['Rocket', 'Controlled fire, pointed at the sky.'],
+    ['Astronaut', 'A person trained to live where there is no air.'],
+    ['Space exploration', 'Leaving home to see what is out there.'],
+    ['Satellite', 'A machine that keeps falling around the Earth.'],
   ],
   lighthouse: [
     ['Lighthouse', 'A tower with a lamp, built to be seen from the sea.'],

@@ -324,11 +324,20 @@ export class MapController {
   // Arrow keys pressed before anything on the page has focus (a fresh visit,
   // or after clicking empty space) are taken as wanting to walk the map: move
   // focus to the map, which starts at the Town Square or the last place visited.
+  //
+  // The zoom keys work from anywhere on the page, for example straight after
+  // clicking a button, as long as nothing is being typed and no dialog is open.
   pageKey = (e) => {
-    if (!ARROWS[e.key] || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const active = document.activeElement;
-    if (active && active !== document.body && active !== document.documentElement) return;
+    if (active === this.svg) return; // the map's own handler has it
     if (document.querySelector('[role="dialog"]')) return;
+    if (!ARROWS[e.key]) {
+      const typing = active && (active.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName));
+      if (!typing) this.zoomKey(e);
+      return;
+    }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (active && active !== document.body && active !== document.documentElement) return;
     e.preventDefault();
     this.svg.focus({ preventScroll: true });
     if (!this.kbLabel) this.key(e);
@@ -369,14 +378,21 @@ export class MapController {
       e.preventDefault();
       if (!this.kbLabel) this.setFocus(id);
       this.select(id);
-    } else if (e.key === '+' || e.key === '=') {
-      this.zoomBy(ZOOM_STEP);
-    } else if (e.key === '-' || e.key === '_') {
-      this.zoomBy(1 / ZOOM_STEP);
-    } else if (e.key === '0') {
-      this.resetView();
+    } else {
+      this.zoomKey(e);
     }
   };
+
+  // + and - zoom, 0 resets the view. The number pad's keys count too. With
+  // Ctrl or Cmd held these belong to the browser's own page zoom.
+  zoomKey(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') this.zoomBy(ZOOM_STEP);
+    else if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') this.zoomBy(1 / ZOOM_STEP);
+    else if (e.key === '0') this.resetView();
+    else return;
+    e.preventDefault();
+  }
 
   // ---- Pointer: drag to pan, click to select, pinch to zoom
 

@@ -47,6 +47,7 @@ export const TILES = [
   T('museum', 'Museum', 'arts', -3, 0, 'Museums', 'Museum', 'The town\u2019s attic, carefully labelled.'),
   T('theater', 'Theater', 'arts', -3, 1, 'Theatre', 'Theater (structure)', 'Curtain up on drama, comedy and everything between.'),
   T('cinema', 'Cinema', 'arts', -5, 0, 'Film', 'Movie theater', 'A big screen, a dark room and the smell of popcorn.'),
+  T('filmstudio', 'Film Studio', 'arts', -6, 1, 'Film studios', 'Film studio', 'A big shed where anywhere on Earth is built by lunchtime.'),
   T('gallery', 'Art Gallery', 'arts', -4, 0, 'Art museums and galleries', 'Art museum', 'White walls, bold frames and long looks.'),
   T('concert', 'Concert Hall', 'arts', -4, 1, 'Concert halls', 'Concert', 'A room shaped entirely around sound.'),
   T('festival', 'Festival', 'arts', -4, -1, 'Festivals', 'Festival', 'Tents, music and a wooden figure set alight at the end.'),

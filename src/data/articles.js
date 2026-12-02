@@ -227,6 +227,13 @@ export const ARTICLES = {
     ['Film director', 'The person who decides what the camera sees.'],
     ['Popcorn', 'A seed that explodes into a snack.'],
   ],
+  filmstudio: [
+    ['Film studio', 'A dream factory with a car park.'],
+    ['Filmmaking', 'Hundreds of people agreeing on one story.'],
+    ['Movie camera', 'A box that catches motion, frame by frame.'],
+    ['Sound stage', 'A quiet shed that can be anywhere.'],
+    ['Special effect', 'Making the impossible look filmed.'],
+  ],
   gallery: [
     ['Art museum', 'A building made for looking at pictures.'],
     ['Painting', 'Pigment on a surface, for forty thousand years.'],

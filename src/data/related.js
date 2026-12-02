@@ -45,6 +45,7 @@ export const RELATED_SEEDS = {
   laboratory: ['Laboratory', 'Scientific method', 'Experiment'],
   spaceport: ['Spaceport', 'Rocket', 'Space exploration'],
   cinema: ['Movie theater', 'Film', 'Film director'],
+  filmstudio: ['Filmmaking', 'Movie camera', 'Special effect', 'Screenwriting', 'Film editing'],
   castle: ['Castle', 'Middle Ages', 'Knight'],
   arcade: ['Amusement arcade', 'Video game', 'Pinball'],
   temple: ['Temple', 'Mosque', 'Synagogue', 'Hindu temple', 'Buddhist temple'],

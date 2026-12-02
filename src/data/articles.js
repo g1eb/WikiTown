@@ -297,6 +297,13 @@ export const ARTICLES = {
     ['Nuclear power', 'Boiling water by splitting atoms.'],
     ['Solar power', 'Electricity straight from sunshine.'],
   ],
+  recycling: [
+    ['Recycling', 'Turning yesterday\u2019s rubbish into tomorrow\u2019s things.'],
+    ['Waste management', 'Where everything goes after the bin lorry leaves.'],
+    ['Compost', 'Kitchen scraps, patiently becoming soil.'],
+    ['Reservoir', 'A lake made on purpose, to store water.'],
+    ['Circular economy', 'Designing things so that nothing ends up as waste.'],
+  ],
   airport: [
     ['Airport', 'A small city built around taking off and landing.'],
     ['Runway', 'A very long, very straight strip of tarmac.'],
@@ -359,6 +366,13 @@ export const ARTICLES = {
     ['Zookeeper', 'Breakfast for hundreds, none of whom say thanks.'],
     ['Captive breeding', 'How zoos help bring species back from the brink.'],
     ['Giraffe', 'The tallest animal on land, with a very long view.'],
+  ],
+  garden: [
+    ['Botanical garden', 'A living library of plants, each with a label.'],
+    ['Botany', 'The science of everything green.'],
+    ['Greenhouse', 'A glass house that keeps summer indoors.'],
+    ['Arboretum', 'A museum where the exhibits are trees.'],
+    ['Pollination', 'How flowers get bees to run their errands.'],
   ],
   aquarium: [
     ['Public aquarium', 'A zoo for everything that swims.'],

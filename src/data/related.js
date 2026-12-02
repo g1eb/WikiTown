@@ -36,6 +36,8 @@ export const RELATED_SEEDS = {
   apartments: ['Apartment', 'Housing', 'Urban planning'],
   house: ['House', 'Home', 'Suburb'],
   cottage: ['Cottage', 'Thatching', 'Vernacular architecture'],
+  garden: ['Botanical garden', 'Botany', 'Greenhouse'],
+  recycling: ['Recycling', 'Waste management', 'Compost'],
   station: ['Train station', 'Railway platform', 'Rail transport', 'Railway signalling'],
   harbor: ['Harbor', 'Port', 'Dock'],
   radio: ['Radio masts and towers', 'Radio broadcasting'],

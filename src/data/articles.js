@@ -355,10 +355,10 @@ export const ARTICLES = {
   ],
   mine: [
     ['Mining', 'Digging for what the ground keeps to itself.'],
+    ['Open-pit mining', 'A staircase dug into the Earth, wide enough for trucks.'],
     ['Ore', 'Rock worth the trouble of crushing.'],
-    ['Mineral', 'Nature\u2019s crystals, each with its own recipe.'],
-    ['Geology', 'Reading the Earth\u2019s diary, layer by layer.'],
-    ['Gemstone', 'A pebble that got lucky.'],
+    ['Haul truck', 'A dump truck the size of a house.'],
+    ['Excavator', 'One steel arm doing the work of a thousand shovels.'],
   ],
   garage: [
     ['Automobile repair shop', 'Where cars go when they make that noise.'],

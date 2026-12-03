@@ -11,7 +11,8 @@ const l = (pts, col = O, w = 1.6) => `<polyline points="${pts}" fill="none" stro
 const h = (x, y, rx, ry, f) => `<path d="M${x - rx} ${y}A${rx} ${ry} 0 0 1 ${x + rx} ${y}Z" fill="${f}" ${S}/>`;
 const a = (k, s) => `<g data-anim="${k}">${s}</g>`;
 const tree = (x, y, f = '#4f9d4a') => n(x - 1.5, y - 8, 3, 8, '#8a5a3b') + c(x, y - 12, 7, f);
-const pine = (x, y, f = '#3f8f4f', k = 1) => n(x - 1.5, y - 5, 3, 5, '#8a5a3b') + p(`${x - 8 * k},${y - 4} ${x},${y - 22 * k} ${x + 8 * k},${y - 4}`, f);
+// An evergreen in three tiers. `k` scales it.
+const pine = (x, y, f = '#3f8f4f', k = 1) => n(x - 1.5, y - 5, 3, 5, '#8a5a3b') + [[8, 4 / k, 13], [6.4, 9.5, 18.5], [4.6, 15, 23.5]].map(([w, b, t]) => p(`${x - w * k},${y - b * k} ${x},${y - t * k} ${x + w * k},${y - b * k}`, f)).join('');
 const wins = (x, y, cols, rows, dx = 9, dy = 9, f = '#8fd0ea') => { let s = ''; for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) s += n(x + i * dx, y + j * dy, 5, 6, f); return s; };
 const smoke = (x, y) => a('smoke', d(x, y, 3, '#fff') + d(x + 2, y - 3, 3.5, '#fff') + d(x - 1, y - 6, 4, '#fff'));
 const flag = (x, y, f) => l(`${x},${y} ${x},${y - 12}`) + a('sway', p(`${x},${y - 12} ${x + 9},${y - 9} ${x},${y - 6}`, f));

@@ -6,6 +6,7 @@ import { DISTRICTS } from '../data/tiles.js';
 import { D } from '../map/motion.js';
 import { useRelatedArticles } from '../useRelatedArticles.js';
 import { wikiUrl } from '../wiki.js';
+import ShareButton from './ShareButton.jsx';
 
 // A random selection of `count` items.
 function sample(items, count) {
@@ -106,7 +107,11 @@ function PlacePanel({ tile, panelRef, onClose }) {
     <div ref={panelRef} className="side-panel">
       <div className="panel-top">
         <span className="district-chip" style={{ background: district.ground }}>{district.name}</span>
-        <button className="btn-close" onClick={onClose} aria-label="Close and return to map">✕</button>
+        <div className="panel-actions">
+          {/* Keyed by tile so that "Link copied" doesn't carry over to the next place. */}
+          <ShareButton key={tile.id} tile={tile} />
+          <button className="btn-close" onClick={onClose} aria-label="Close and return to map">✕</button>
+        </div>
       </div>
       <h2>{tile.label}</h2>
       <p className="blurb">{tile.blurb}</p>

@@ -346,9 +346,11 @@ export class MapController {
     this.setFocus(id);
   };
 
-  // Arrow keys pressed before anything on the page has focus (a fresh visit,
-  // or after clicking empty space) are taken as wanting to walk the map: move
-  // focus to the map, which starts at the Town Square or the last place visited.
+  // Arrow keys pressed while nothing on the page has focus (a fresh visit, or
+  // after clicking empty space), or while a button still has it (just after
+  // clicking Surprise me or the link button), are taken as wanting to walk the
+  // map: move focus to the map, which starts at the Town Square or the last
+  // place visited. Arrow keys do nothing on a button, so nothing is lost.
   //
   // The zoom keys work from anywhere on the page, for example straight after
   // clicking a button, as long as nothing is being typed and no dialog is open.
@@ -362,7 +364,7 @@ export class MapController {
       return;
     }
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (active && active !== document.body && active !== document.documentElement) return;
+    if (active && active !== document.body && active !== document.documentElement && active.tagName !== 'BUTTON') return;
     e.preventDefault();
     this.svg.focus({ preventScroll: true });
     if (!this.kbLabel) this.key(e);

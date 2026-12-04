@@ -40,6 +40,9 @@ a:hover { color: var(--link-hover); }
 
 .town-map { display: block; position: absolute; inset: 0; touch-action: none; cursor: grab; outline: none; user-select: none; }
 
+/* While the tiles are still popping in, hold back the ring and the name chips. */
+.town-map[data-intro] [data-ring], .town-map[data-intro] [data-label] { visibility: hidden; }
+
 /* Each dash of the focus ring travels once round the hexagon (378 units), starting from its own place. */
 .ring-dash { animation: ring-march 28.8s linear infinite; }
 @keyframes ring-march { from { stroke-dashoffset: var(--offset); } to { stroke-dashoffset: calc(var(--offset) - 378px); } }

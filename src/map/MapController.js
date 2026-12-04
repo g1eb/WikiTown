@@ -63,6 +63,7 @@ export class MapController {
   destroy() {
     this.listen(false);
     this.idle.forEach((t) => t.kill());
+    this.introDone?.kill();
     gsap.killTweensOf(this.view);
     for (const E of Object.values(this.el)) gsap.killTweensOf([E.o, E.i, E.l, E.k]);
   }
@@ -89,13 +90,19 @@ export class MapController {
   // ---- Intro and idle animation
 
   playIntro() {
+    // The ring and name chips wait until the tiles have popped in (see styles.css);
+    // otherwise a place opened from a link shows them over an empty sea first.
+    let last = 0;
+    this.svg.setAttribute('data-intro', '');
     for (const t of TILES) {
       const E = this.el[t.id];
       const P = POS[t.id];
       const delay = D(0.15 + Math.hypot(P.x - CENTER.x, P.y - CENTER.y) / 700);
       gsap.to(E.k, { v: 1, duration: D(0.7), delay, ease: 'back.out(1.7)', onUpdate: () => this.setK(t.id) });
       gsap.to(E.i, { opacity: 1, duration: D(0.3), delay });
+      last = Math.max(last, delay);
     }
+    this.introDone = gsap.delayedCall(last + D(0.35), () => this.svg.removeAttribute('data-intro'));
   }
 
   startIdle() {

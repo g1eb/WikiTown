@@ -7,15 +7,14 @@ import { MapController } from '../map/MapController.js';
 const INK = '#4b3a2e';
 
 // The focus ring. Its hexagon outline is 378 units long: 18 dashes, each followed by a gap
-// of its own length. The last dash is the head (#555); earlier ones lighten to #ccc, and
-// the hindmost few also fade out, so the ring stays easy to see while the tail disappears.
+// of its own length. The last dash is the head (#555); earlier ones lighten to #ccc at the tail.
 const RING_LENGTH = 378;
 const RING_COUNT = 18;
 const RING_DASH = RING_LENGTH / RING_COUNT / 2;
 const RING_DASHES = Array.from({ length: RING_COUNT }, (_, i) => {
   const t = i / (RING_COUNT - 1); // 0 at the tail, 1 at the head
   const grey = Math.round(0xcc + (0x55 - 0xcc) * t);
-  return { offset: -i * 2 * RING_DASH, colour: `rgb(${grey}, ${grey}, ${grey})`, opacity: Math.min(1, 0.05 + 2.2 * t).toFixed(2) };
+  return { offset: -i * 2 * RING_DASH, colour: `rgb(${grey}, ${grey}, ${grey})` };
 });
 // Offshore places stand in open water, so they get no beach or shallows.
 const ON_LAND = TILES.filter((t) => !OFFSHORE.includes(t.id));
@@ -69,7 +68,7 @@ const TownSvg = memo(function TownSvg({ svgRef }) {
           })}
         </g>
         {/* Keyboard focus ring: a snake of dashes that circles clockwise, dark at the head and
-            fading away towards the tail. SVG cannot shade a stroke along its own length, so each
+            light at the tail. SVG cannot shade a stroke along its own length, so each
             dash is its own outline that shows one dash, with its own shade (see .ring-dash). */}
         <g data-ring="" opacity={0} pointerEvents="none" fill="none" strokeWidth={5} strokeLinejoin="round">
           {RING_DASHES.map((dash) => (
@@ -78,7 +77,6 @@ const TownSvg = memo(function TownSvg({ svgRef }) {
               className="ring-dash"
               points={hexPoints(63)}
               stroke={dash.colour}
-              strokeOpacity={dash.opacity}
               strokeDasharray={`${RING_DASH} ${RING_LENGTH - RING_DASH}`}
               strokeDashoffset={dash.offset}
               style={{ '--offset': `${dash.offset}px` }}

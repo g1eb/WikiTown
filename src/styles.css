@@ -40,10 +40,10 @@ a:hover { color: var(--link-hover); }
 
 .town-map { display: block; position: absolute; inset: 0; touch-action: none; cursor: grab; outline: none; user-select: none; }
 
-/* The focus ring's dark dashes travel one pair of dashes per cycle, which loops seamlessly. */
-.ring-dashes { animation: ring-march 1.6s linear infinite; }
-@keyframes ring-march { to { stroke-dashoffset: -21; } }
-@media (prefers-reduced-motion: reduce) { .ring-dashes { animation: none; } }
+/* Each dash of the focus ring travels once round the hexagon (378 units), starting from its own place. */
+.ring-dash { animation: ring-march 28.8s linear infinite; }
+@keyframes ring-march { from { stroke-dashoffset: var(--offset); } to { stroke-dashoffset: calc(var(--offset) - 378px); } }
+@media (prefers-reduced-motion: reduce) { .ring-dash { animation: none; } }
 
 .zoom { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 1; }
 .zoom button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 800 22px/1 var(--body); cursor: pointer; box-shadow: 0 2px 0 var(--ink); }

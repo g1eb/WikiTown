@@ -67,8 +67,8 @@ const TownSvg = memo(function TownSvg({ svgRef }) {
             );
           })}
         </g>
-        {/* Keyboard focus ring: a snake of dashes that circles clockwise, dark at the head and
-            light at the tail. SVG cannot shade a stroke along its own length, so each
+        {/* The ring round the open place, or the tile the keyboard is on: a snake of dashes that
+            circles clockwise, dark at the head and light at the tail. SVG cannot shade a stroke along its own length, so each
             dash is its own outline that shows one dash, with its own shade (see .ring-dash). */}
         <g data-ring="" opacity={0} pointerEvents="none" fill="none" strokeWidth={5} strokeLinejoin="round">
           {RING_DASHES.map((dash) => (

@@ -7,6 +7,8 @@ import { D, idleMotionOn } from './motion.js';
 
 // Where the arrow keys start: the Town Square.
 const DEFAULT_FOCUS = 'plaza';
+// How much larger the open place is drawn.
+const SELECTED_SCALE = 1.16;
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 // Drives the town map's SVG directly: camera, selection, hover, dragging,
@@ -304,7 +306,7 @@ export class MapController {
     if (prev) this.scaleTo(prev, 1);
     if (id) {
       this.tilesG.appendChild(this.el[id].o); // draw on top of its neighbours
-      this.scaleTo(id, 1.16);
+      this.scaleTo(id, SELECTED_SCALE);
       this.focusId = id;
       this.ax = POS[id].x;
       if (this.kbLabel) this.setFocus(id);
@@ -313,6 +315,7 @@ export class MapController {
       this.go(this.home());
     }
     this.sel = id;
+    this.placeRing();
     this.onSelect(id);
     this.onAnnounce(id ? BY_ID[id].label + ' selected. Reading list opened.' : 'Back to the full map.');
   }
@@ -332,8 +335,7 @@ export class MapController {
     const P = POS[id];
     const v = this.view;
     const z = this.size;
-    this.ring.setAttribute('transform', `translate(${P.x} ${P.y})`);
-    this.ring.setAttribute('opacity', 1);
+    this.placeRing();
     this.showLabel(id, true);
     // Pan if the focused tile is off screen or too close to an edge.
     const sx = z.w / 2 + (P.x - v.fx) * v.s;
@@ -343,10 +345,24 @@ export class MapController {
     this.onAnnounce(t.label + ', ' + DISTRICTS[t.district].name);
   }
 
+  // The ring goes round the tile the keyboard is on or, failing that, the open
+  // place, which is drawn larger. With neither, it is hidden.
+  placeRing() {
+    const id = this.kbLabel || this.sel;
+    if (!id) {
+      this.ring.setAttribute('opacity', 0);
+      return;
+    }
+    const P = POS[id];
+    this.ring.setAttribute('transform', `translate(${P.x} ${P.y}) scale(${id === this.sel ? SELECTED_SCALE : 1})`);
+    this.ring.setAttribute('opacity', 1);
+  }
+
+  // Ends keyboard focus on a tile; the ring falls back to the open place, if any.
   hideRing = () => {
-    this.ring.setAttribute('opacity', 0);
     if (this.kbLabel) this.showLabel(this.kbLabel, false);
     this.kbLabel = null;
+    this.placeRing();
   };
 
   focus = () => {

@@ -6,15 +6,20 @@ import { MapController } from '../map/MapController.js';
 
 const INK = '#4b3a2e';
 
-// The focus ring. Its hexagon outline is 378 units long: 18 dashes, each followed by a gap
-// of its own length. The last dash is the head (#555); earlier ones lighten to #ccc at the tail.
+// The ring round the open or focused tile. Its hexagon outline is 378 units long: 18 dashes,
+// each followed by a gap of its own length. The leading half of the dashes are ink-coloured,
+// as the ring was before it moved; the rest lighten step by step to a pale grey at the tail.
 const RING_LENGTH = 378;
 const RING_COUNT = 18;
 const RING_DASH = RING_LENGTH / RING_COUNT / 2;
+const RING_HEAD = [0x4b, 0x3a, 0x2e]; // INK
+const RING_TAIL = [0xcc, 0xcc, 0xcc];
+const RING_DARK_SHARE = 0.55; // how much of the snake, from the head back, stays fully dark
 const RING_DASHES = Array.from({ length: RING_COUNT }, (_, i) => {
   const t = i / (RING_COUNT - 1); // 0 at the tail, 1 at the head
-  const grey = Math.round(0xcc + (0x55 - 0xcc) * t);
-  return { offset: -i * 2 * RING_DASH, colour: `rgb(${grey}, ${grey}, ${grey})` };
+  const dark = Math.min(1, t / (1 - RING_DARK_SHARE));
+  const [red, green, blue] = RING_TAIL.map((tail, c) => Math.round(tail + (RING_HEAD[c] - tail) * dark));
+  return { offset: -i * 2 * RING_DASH, colour: `rgb(${red}, ${green}, ${blue})` };
 });
 // Offshore places stand in open water, so they get no beach or shallows.
 const ON_LAND = TILES.filter((t) => !OFFSHORE.includes(t.id));

@@ -304,7 +304,11 @@ export class MapController {
       });
     }
     if (prev) this.scaleTo(prev, 1);
+    // The open place keeps its name chip up; the one before it gives its chip
+    // back unless the keyboard is still on it.
+    if (prev && prev !== this.kbLabel) this.showLabel(prev, false);
     if (id) {
+      this.showLabel(id, true);
       this.tilesG.appendChild(this.el[id].o); // draw on top of its neighbours
       this.scaleTo(id, SELECTED_SCALE);
       this.focusId = id;
@@ -322,14 +326,14 @@ export class MapController {
 
   hover(id, on) {
     if (this.drag && this.drag.moved) return;
-    if (id !== this.kbLabel) this.showLabel(id, on);
+    if (id !== this.kbLabel && id !== this.sel) this.showLabel(id, on);
     if (id !== this.sel) this.scaleTo(id, on ? 1.07 : 1);
   }
 
   // ---- Keyboard
 
   setFocus(id) {
-    if (this.kbLabel && this.kbLabel !== id) this.showLabel(this.kbLabel, false);
+    if (this.kbLabel && this.kbLabel !== id && this.kbLabel !== this.sel) this.showLabel(this.kbLabel, false);
     this.focusId = id;
     this.kbLabel = id;
     const P = POS[id];
@@ -360,7 +364,7 @@ export class MapController {
 
   // Ends keyboard focus on a tile; the ring falls back to the open place, if any.
   hideRing = () => {
-    if (this.kbLabel) this.showLabel(this.kbLabel, false);
+    if (this.kbLabel && this.kbLabel !== this.sel) this.showLabel(this.kbLabel, false);
     this.kbLabel = null;
     this.placeRing();
   };

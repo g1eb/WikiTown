@@ -56,8 +56,12 @@ const TownSvg = memo(function TownSvg({ svgRef }) {
             );
           })}
         </g>
-        {/* Keyboard focus ring */}
-        <polygon data-ring="" points={hexPoints(63)} fill="none" stroke={INK} strokeWidth={5} strokeLinejoin="round" strokeDasharray="10 7" opacity={0} pointerEvents="none" />
+        {/* Keyboard focus ring: light and dark dashes that march clockwise (see .ring-dashes).
+            The hexagon's outline is 378 units long, so 21-unit pairs of dashes meet without a seam. */}
+        <g data-ring="" opacity={0} pointerEvents="none" fill="none" strokeWidth={5} strokeLinejoin="round">
+          <polygon points={hexPoints(63)} stroke="#ccc" />
+          <polygon className="ring-dashes" points={hexPoints(63)} stroke="#555" strokeDasharray="10.5 10.5" />
+        </g>
         <g pointerEvents="none">
           {TILES.map((t) => {
             const w = t.label.length * 7.6 + 22;

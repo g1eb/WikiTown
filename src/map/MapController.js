@@ -32,7 +32,8 @@ export class MapController {
     this.touches = new Map(); // active touch points, for pinch zoom
     this.pinch = null;
     this.focusId = null;
-    this.kbLabel = null;
+    this.kbLabel = null; // tile the keyboard ring is on
+    this.hoverId = null; // tile under the mouse
     this.ax = 0;
 
     this.world = svg.querySelector('[data-world]');
@@ -46,8 +47,8 @@ export class MapController {
         i: o.firstElementChild, // inner group: scale
         l: svg.querySelector(`[data-label="${t.id}"]`),
         k: { v: 0 }, // current scale, tweened
-        enter: () => this.hover(t.id, true),
-        leave: () => this.hover(t.id, false),
+        enter: (e) => this.hover(t.id, true, e),
+        leave: (e) => this.hover(t.id, false, e),
       };
     }
 
@@ -284,8 +285,17 @@ export class MapController {
     gsap.to(this.el[id].k, { v, duration: D(0.45), ease: 'back.out(2)', overwrite: true, onUpdate: () => this.setK(id) });
   }
 
-  showLabel(id, on) {
-    gsap.to(this.el[id].l, { opacity: on ? 1 : 0, duration: D(0.18), overwrite: true });
+  // Name chips are up on exactly three tiles: the open place, the one the
+  // keyboard ring is on and the one under the mouse. This is worked out afresh
+  // from those three each time, so no order of events can leave a chip behind.
+  syncLabels() {
+    for (const t of TILES) {
+      const E = this.el[t.id];
+      const on = t.id === this.sel || t.id === this.kbLabel || t.id === this.hoverId;
+      if (on === !!E.labelOn) continue;
+      E.labelOn = on;
+      gsap.to(E.l, { opacity: on ? 1 : 0, duration: D(0.18), overwrite: true });
+    }
   }
 
   // Select a tile by id, or pass null to return to the full map.
@@ -304,11 +314,7 @@ export class MapController {
       });
     }
     if (prev) this.scaleTo(prev, 1);
-    // The open place keeps its name chip up; the one before it gives its chip
-    // back unless the keyboard is still on it.
-    if (prev && prev !== this.kbLabel) this.showLabel(prev, false);
     if (id) {
-      this.showLabel(id, true);
       this.tilesG.appendChild(this.el[id].o); // draw on top of its neighbours
       this.scaleTo(id, SELECTED_SCALE);
       this.focusId = id;
@@ -320,27 +326,35 @@ export class MapController {
     }
     this.sel = id;
     this.placeRing();
+    this.syncLabels();
     this.onSelect(id);
     this.onAnnounce(id ? BY_ID[id].label + ' selected. Reading list opened.' : 'Back to the full map.');
   }
 
-  hover(id, on) {
-    if (this.drag && this.drag.moved) return;
-    if (id !== this.kbLabel && id !== this.sel) this.showLabel(id, on);
+  hover(id, on, e) {
+    // A finger has no hover: without this, a tap or a pan would leave the tile
+    // it started on raised and labelled, as nothing ever "leaves" it again.
+    if (e && e.pointerType === 'touch') return;
+    if (!on && this.hoverId === id) this.hoverId = null;
+    if (this.drag && this.drag.moved) {
+      this.syncLabels();
+      return;
+    }
+    if (on) this.hoverId = id;
+    this.syncLabels();
     if (id !== this.sel) this.scaleTo(id, on ? 1.07 : 1);
   }
 
   // ---- Keyboard
 
   setFocus(id) {
-    if (this.kbLabel && this.kbLabel !== id && this.kbLabel !== this.sel) this.showLabel(this.kbLabel, false);
     this.focusId = id;
     this.kbLabel = id;
     const P = POS[id];
     const v = this.view;
     const z = this.size;
     this.placeRing();
-    this.showLabel(id, true);
+    this.syncLabels();
     // Pan if the focused tile is off screen or too close to an edge.
     const sx = z.w / 2 + (P.x - v.fx) * v.s;
     const sy = (z.h - v.inset) / 2 + (P.y - v.fy) * v.s;
@@ -364,9 +378,9 @@ export class MapController {
 
   // Ends keyboard focus on a tile; the ring falls back to the open place, if any.
   hideRing = () => {
-    if (this.kbLabel && this.kbLabel !== this.sel) this.showLabel(this.kbLabel, false);
     this.kbLabel = null;
     this.placeRing();
+    this.syncLabels();
   };
 
   focus = () => {

@@ -49,7 +49,7 @@ It lists each title that no longer exists, redirects elsewhere, is a disambiguat
 - Zoom with the mouse wheel, a trackpad or two-finger pinch, the on-screen buttons, or the `+`, `-` and `0` keys.
 - Arrow keys move between neighbouring places, Enter opens one and Escape returns to the map.
 - "Find a place" in the header jumps to a place by name. On phones it is the round magnifier button. Pressing `/` puts the cursor in it.
-- Each place has its own link, such as `/#lighthouse` (the link button beside a place's name copies it), and the browser's Back and Forward buttons retrace the route.
+- Each place has its own link, such as `/#lighthouse` (the link button beside a place's name copies it, and the one in the header copies the link to the town itself), and the browser's Back and Forward buttons retrace the route.
 
 ## Live reading lists
 

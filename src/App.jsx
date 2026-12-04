@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AboutDialog from './components/AboutDialog.jsx';
 import PlaceSearch from './components/PlaceSearch.jsx';
+import ShareButton from './components/ShareButton.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import TownMap from './components/TownMap.jsx';
 import ZoomControls from './components/ZoomControls.jsx';
@@ -51,6 +52,7 @@ export default function App() {
           <h1>WikiTown</h1>
         </div>
         <PlaceSearch narrow={narrow} onPick={select} />
+        <ShareButton />
         <button className="btn-primary" onClick={surprise}>Surprise me</button>
         <button className="btn-link" onClick={() => setAbout(true)}>About</button>
       </header>

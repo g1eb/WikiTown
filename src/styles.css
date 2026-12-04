@@ -79,19 +79,25 @@ a:hover { color: var(--link-hover); }
 .search-results li.none { font-weight: 600; color: var(--ink-soft); cursor: default; }
 .search.over-header .search-results { min-width: 0; }
 
-/* Phones: tighten the header so the logo, search button and both actions fit on one line. */
+/* Phones: tighten the header so the logo, the two round buttons and both actions fit on one line. */
 @media (max-width: 760px) {
-  .header { gap: 6px; padding: 8px 10px; }
+  .header { gap: 5px; padding: 8px 10px; }
   .brand { gap: 6px; }
   .brand h1 { font-size: 21px; }
-  .header .btn-primary { padding: 9px 13px; white-space: nowrap; }
+  .header .btn-primary { padding: 9px 11px; white-space: nowrap; }
   .header .btn-link { padding: 10px 2px; }
+  .header .btn-share, .search-toggle { width: 40px; height: 40px; }
 }
-@media (max-width: 370px) {
+@media (max-width: 400px) {
   .brand-hex { display: none; }
 }
-@media (max-width: 340px) {
+@media (max-width: 365px) {
   .brand h1 { font-size: 18px; }
+  .header .btn-primary { padding: 9px 9px; font-size: 14px; }
+}
+/* The narrowest phones have no room for the link button; the browser's own share menu still works. */
+@media (max-width: 340px) {
+  .header .share { display: none; }
 }
 .search-results .dot { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; box-sizing: border-box; }
 

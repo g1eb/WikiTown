@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-// The address of a place, such as https://wikitown.info/#museum.
-const placeUrl = (id) => `${window.location.origin}${window.location.pathname}#${id}`;
+// The address of the town, or of one place in it, such as https://wikitown.info/#museum.
+const linkTo = (tile) => `${window.location.origin}${window.location.pathname}${tile ? '#' + tile.id : ''}`;
 
 // Phones and tablets have a share sheet worth using; elsewhere copying is quicker.
 const canShare = () => typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
@@ -25,11 +25,15 @@ async function copy(text) {
   }
 }
 
-// Copies the link to a place, or opens the share sheet on a phone.
+// Copies a link, or opens the share sheet on a phone. With a tile it is the
+// link to that place; without one it is the link to the town itself.
 export default function ShareButton({ tile }) {
+  const name = tile ? tile.label : 'WikiTown';
   const [note, setNote] = useState('');
   const timer = useRef(null);
   const sharing = canShare();
+  // Also the tooltip, which tells the header's button apart from a place's.
+  const label = sharing ? `Share the link to ${name}` : `Copy the link to ${name}`;
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -40,10 +44,10 @@ export default function ShareButton({ tile }) {
   };
 
   const onClick = async () => {
-    const url = placeUrl(tile.id);
+    const url = linkTo(tile);
     if (sharing) {
       try {
-        await navigator.share({ title: `${tile.label} · WikiTown`, url });
+        await navigator.share({ title: tile ? `${tile.label} · WikiTown` : 'WikiTown', url });
         return;
       } catch (error) {
         if (error.name === 'AbortError') return; // the visitor closed the sheet
@@ -54,7 +58,7 @@ export default function ShareButton({ tile }) {
 
   return (
     <span className="share">
-      <button className="btn-share" onClick={onClick} aria-label={sharing ? `Share the link to ${tile.label}` : `Copy the link to ${tile.label}`}>
+      <button className="btn-share" onClick={onClick} aria-label={label} title={label}>
         {note === 'Link copied' ? <CheckIcon /> : <LinkIcon />}
       </button>
       {/* Read out by screen readers when it changes. */}

@@ -27,7 +27,7 @@ export const TILES = [
   T('arcade', 'Arcade', 'commerce', 2, 1, 'Video games', 'Amusement arcade', 'Flashing screens, high scores and a pocket full of coins.'),
   T('coffeeshop', 'Coffee Shop', 'commerce', 1, 0, 'Coffee brands', 'Coffee', 'Beans, brands and a paper cup with your name spelled wrong.'),
   T('townhall', 'Town Hall', 'civic', 0, -2, 'Seats of local government', 'Town hall', 'Where the town argues, votes and files the paperwork.'),
-  T('plaza', 'Town Square', 'civic', 1, -1, 'Town squares', 'Town square', 'Shady trees, a fountain and a noticeboard full of plans.'),
+  T('plaza', 'Town Square', 'commerce', 1, -1, 'Town squares', 'Town square', 'Shady trees, a fountain and a noticeboard full of plans.'),
   T('community', 'Community Center', 'civic', 2, -2, 'Community building', 'Community centre', 'Classes, clubs and a kettle that is always on.'),
   T('bank', 'Bank', 'civic', 1, -2, 'Banks', 'Bank', 'Where the town keeps its money, and its promises.'),
   T('courthouse', 'Courthouse', 'civic', 3, -2, 'Courthouses', 'Courthouse', 'Disputes go in; verdicts come out.'),

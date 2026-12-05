@@ -3,6 +3,5 @@ dist/
 .DS_Store
 *.local
 
-# Server-side visitor stats script and its country database; kept out of the public repository.
+# Server side stuff
 scripts/server/**/*
-dbip-country-lite*

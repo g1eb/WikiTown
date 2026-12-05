@@ -426,7 +426,9 @@ export class MapController {
     const id = this.focusId || DEFAULT_FOCUS;
     if (dir) {
       e.preventDefault();
-      if (!this.kbLabel) {
+      // The first press only shows where the ring is, unless it is already
+      // showing there because that place is open.
+      if (!this.kbLabel && id !== this.sel) {
         this.ax = POS[id].x;
         this.setFocus(id);
         return;

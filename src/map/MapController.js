@@ -417,8 +417,12 @@ export class MapController {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (active && active !== document.body && active !== document.documentElement && active.tagName !== 'BUTTON') return;
     e.preventDefault();
+    // Was the ring already showing on the tile the keyboard starts from?
+    const ringShowing = !this.kbLabel && this.sel !== null && this.sel === this.focusId;
     this.svg.focus({ preventScroll: true });
-    if (!this.kbLabel) this.key(e);
+    // Focusing the map may itself reveal the ring. If that happened, this press
+    // has done its job, unless the ring was showing there all along.
+    if (!this.kbLabel || ringShowing) this.key(e);
   };
 
   key = (e) => {

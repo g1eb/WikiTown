@@ -329,6 +329,9 @@ export class MapController {
       if (this.kbLabel) this.setFocus(id);
       this.go(this.selView(id));
     } else {
+      // Back to the full map with nothing marked: the keyboard ring goes too.
+      // The next arrow key starts again from the place that was open.
+      this.kbLabel = null;
       this.go(this.home());
     }
     this.sel = id;
@@ -381,6 +384,12 @@ export class MapController {
     const P = POS[id];
     this.ring.setAttribute('transform', `translate(${P.x} ${P.y}) scale(${id === this.sel ? SELECTED_SCALE : 1})`);
     this.ring.setAttribute('opacity', 1);
+  }
+
+  // Escape with no place open: put the map back as it first appears.
+  reset() {
+    this.hideRing();
+    this.resetView();
   }
 
   // Ends keyboard focus on a tile; the ring falls back to the open place, if any.

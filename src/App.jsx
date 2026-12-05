@@ -34,6 +34,7 @@ export default function App() {
       if (e.key !== 'Escape') return;
       if (about) setAbout(false);
       else if (selected) select(null);
+      else controller.current?.reset();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

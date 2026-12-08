@@ -90,6 +90,7 @@ export const TILES = [
   T('campsite', 'Campsite', 'nature', -3, 4, 'Camping', 'Campsite', 'A tent, a fire and a very large ceiling of stars.'),
   T('forest', 'Forest', 'nature', -4, -2, 'Forests', 'Forest', 'Tall trees, soft moss and a hidden network underfoot.'),
   T('cave', 'Cave', 'nature', -6, 0, 'Caves', 'Cave', 'Cool air, dripping stone and something asleep on the ceiling.'),
+  T('desert', 'Desert', 'nature', -5, -1, 'Deserts', 'Desert', 'Pale, cracked ground, one tall cactus and a tumbleweed with somewhere to be.'),
   T('lake', 'Lake', 'nature', -3, -2, 'Lakes', 'Lake', 'Still water with a busy life beneath the surface.'),
   T('mountain', 'Mountain', 'nature', -2, -3, 'Mountains', 'Mountain', 'Rock, snow and the urge to see what\u2019s on top.'),
   T('trails', 'Hiking Trail', 'nature', -1, -3, 'Hiking', 'Hiking', 'A path, a signpost and a long way up.'),

@@ -528,6 +528,13 @@ export const ARTICLES = {
     ['Karst', 'Landscape that water has quietly dissolved.'],
     ['Cave painting', 'The oldest art gallery, lit by a torch.'],
   ],
+  desert: [
+    ['Desert', 'Land that rain keeps forgetting.'],
+    ['Dune', 'A hill of sand that the wind is still moving.'],
+    ['Cactus', 'A plant that stores its own water and guards it.'],
+    ['Oasis', 'The one green spot for miles, and everyone knows it.'],
+    ['Tumbleweed', 'A dead plant that spreads its seeds by rolling away.'],
+  ],
   lake: [
     ['Lake', 'A body of water with land all the way round.'],
     ['Limnology', 'The study of lakes and other inland waters.'],

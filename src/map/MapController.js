@@ -145,13 +145,16 @@ export class MapController {
       else if (kind === 'drift') add(gsap.to(n, { x: Number(n.getAttribute('data-dx')) || 4, duration: 3.2 + R() * 2, ...yoyo }));
       else if (kind === 'pass') {
         // Travel off one side of the tile and come back in on the other: data-pass
-        // holds how far to go out, how far back to re-enter from, and the speed.
-        const [out, back, speed] = n.getAttribute('data-pass').split(' ').map(Number);
-        add(gsap.timeline({ repeat: -1, delay: R() * 2 })
+        // holds how far to go out, how far back to re-enter from, the speed and,
+        // optionally, how many seconds to wait before setting off again.
+        const [out, back, speed, pause = 0] = n.getAttribute('data-pass').split(' ').map(Number);
+        add(gsap.timeline({ repeat: -1, delay: R() * 2, repeatDelay: pause })
           .to(n, { x: out, duration: out / speed, ease: 'none' })
           .set(n, { x: -back })
           .to(n, { x: 0, duration: back / speed, ease: 'none' }));
       }
+      else if (kind === 'roll') add(gsap.fromTo(n, { rotation: 0, transformOrigin: '50% 50%' }, { rotation: 360, transformOrigin: '50% 50%', duration: 1.3, repeat: -1, ease: 'none' }));
+      else if (kind === 'hop') add(gsap.to(n, { y: -3.4, duration: 0.34, ease: 'sine.out', yoyo: true, repeat: -1 }));
       else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
       else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
       else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));

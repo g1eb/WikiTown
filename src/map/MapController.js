@@ -155,6 +155,81 @@ export class MapController {
       }
       else if (kind === 'roll') add(gsap.fromTo(n, { rotation: 0, transformOrigin: '50% 50%' }, { rotation: 360, transformOrigin: '50% 50%', duration: 1.3, repeat: -1, ease: 'none' }));
       else if (kind === 'hop') add(gsap.to(n, { y: -3.4, duration: 0.34, ease: 'sine.out', yoyo: true, repeat: -1 }));
+      else if (kind === 'swing') add(gsap.fromTo(n, { rotation: -7, transformOrigin: '50% 0%' }, { rotation: 7, transformOrigin: '50% 0%', duration: 1.3 + R() * 0.6, ...yoyo }));
+      else if (kind === 'blink') add(gsap.to(n, { scaleY: 0.1, transformOrigin: '50% 50%', duration: 0.09, yoyo: true, repeat: -1, repeatDelay: 2.6 + R() * 2.5 }));
+      else if (kind === 'flap') add(gsap.to(n, { scaleX: 0.25, transformOrigin: '50% 50%', duration: 0.16, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
+      else if (kind === 'scuttle') add(gsap.to(n, { y: -0.9, duration: 0.12, yoyo: true, repeat: -1, ease: 'none' }));
+      else if (kind === 'bounce') add(gsap.to(n, { y: -9, duration: 0.42, ease: 'power2.out', yoyo: true, repeat: -1 }));
+      else if (kind === 'pace') {
+        // To and fro, turning round at each end: data-pace holds how far, how many
+        // seconds each way and, if the drawing faces left, -1.
+        const [dx, seconds, facing = 1] = n.getAttribute('data-pace').split(' ').map(Number);
+        const ahead = Math.sign(dx) * facing;
+        gsap.set(n, { transformOrigin: '50% 50%', scaleX: ahead });
+        add(gsap.timeline({ repeat: -1, delay: R() * 2 })
+          .to(n, { x: dx, duration: seconds, ease: 'sine.inOut' })
+          .set(n, { scaleX: -ahead })
+          .to(n, { x: 0, duration: seconds, ease: 'sine.inOut' })
+          .set(n, { scaleX: ahead }));
+      }
+      else if (kind === 'flutter') {
+        // Fly in an arc to a spot dx,dy away, rest, and fly back: data-flutter
+        // holds dx, dy and how high the arc rises.
+        const [dx, dy, rise] = n.getAttribute('data-flutter').split(' ').map(Number);
+        const top = { x: dx / 2, y: dy / 2 - rise, duration: 1.2, ease: 'sine.out' };
+        add(gsap.timeline({ repeat: -1, delay: 1 + R() * 2, repeatDelay: 1.6 })
+          .to(n, { keyframes: [top, { x: dx, y: dy, duration: 1.2, ease: 'sine.in' }] })
+          .to(n, { keyframes: [top, { x: 0, y: 0, duration: 1.2, ease: 'sine.in' }] }, '+=1.6'));
+      }
+      else if (kind === 'leap') {
+        // Starts at the top of a jump: dive nose-first below the waterline, stay
+        // under, then leap back up. data-leap is how far down to go.
+        const depth = Number(n.getAttribute('data-leap'));
+        gsap.set(n, { transformOrigin: '50% 50%' });
+        add(gsap.timeline({ repeat: -1, delay: 0.5 + R() * 2, repeatDelay: 0.6 })
+          .to(n, { y: depth, rotation: 30, duration: 0.7, ease: 'power2.in' })
+          .set(n, { rotation: -30 }, '+=1.3')
+          .to(n, { y: 0, rotation: 0, duration: 0.7, ease: 'power2.out' }));
+      }
+      else if (kind === 'flyoff') {
+        // A perched bird that flies away and returns from the other side.
+        // data-flyoff: where it flies to (x y), where it comes back from (x y),
+        // seconds between flights, and seconds before the first one.
+        const [outX, outY, inX, inY, rest, start] = n.getAttribute('data-flyoff').split(' ').map(Number);
+        const wings = n.querySelector('[data-wings]');
+        const beat = gsap.to(wings, { scaleY: -0.7, transformOrigin: '50% 100%', duration: 0.13, yoyo: true, repeat: -1, ease: 'sine.inOut', paused: true });
+        add(beat);
+        const airborne = (up) => () => { wings.setAttribute('opacity', up ? 1 : 0); if (up) beat.play(); else beat.pause(0); };
+        add(gsap.timeline({ repeat: -1, delay: start, repeatDelay: rest })
+          .call(airborne(true))
+          .to(n, { x: outX, y: outY, duration: 2, ease: 'power1.in' })
+          .set(n, { x: inX, y: inY }, '+=3')
+          .to(n, { x: 0, y: 0, duration: 2.3, ease: 'power2.out' })
+          .call(airborne(false)));
+      }
+      else if (kind === 'trip') {
+        // A parked vehicle that drives off to the right, stays away a while, and
+        // comes back in from the left. data-trip: how far to drive out, how far
+        // back to return from, speed, seconds away, seconds for the whole cycle,
+        // seconds before the first trip, and when its light flashes ("out" on
+        // the way out only, "both" ways, or "none"). Vehicles given the same
+        // cycle and different starts never leave together.
+        const parts = n.getAttribute('data-trip').split(' ');
+        const [out, back, speed, away, cycle, start] = parts.map(Number);
+        const lights = n.querySelector('[data-lights]');
+        const flash = lights && gsap.to(lights, { opacity: 0.1, duration: 0.2, yoyo: true, repeat: -1, ease: 'none', paused: true });
+        if (flash) add(flash);
+        const flashing = (on) => () => { if (!flash) return; if (on) flash.play(); else flash.pause(0); };
+        const leaving = (out / speed) * 1.3;
+        const returning = (back / speed) * 1.3;
+        add(gsap.timeline({ repeat: -1, delay: start, repeatDelay: Math.max(1, cycle - leaving - away - returning) })
+          .call(flashing(parts[6] !== 'none'))
+          .to(n, { x: out, duration: leaving, ease: 'power2.in' })
+          .call(flashing(parts[6] === 'both'))
+          .set(n, { x: -back }, `+=${away}`)
+          .to(n, { x: 0, duration: returning, ease: 'power2.out' })
+          .call(flashing(false)));
+      }
       else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
       else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
       else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));

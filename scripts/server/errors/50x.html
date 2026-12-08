@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fff6e0" />
+    <title>Closed for repairs · WikiTown</title>
+    <!-- Shown when the site cannot be fetched or the server fails (HTTP 500, 502, 503, 504).
+         Served by nginx itself, so everything is inline: no scripts, fonts or images to fetch. -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='15,0 28,7.5 28,22.5 15,30 2,22.5 2,7.5' fill='%23f08a6b'/%3E%3C/svg%3E" />
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body { display: grid; place-items: center; background: #7fcbd3; color: #4b3a2e; font-family: Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      main { box-sizing: border-box; width: min(92vw, 440px); padding: 28px 28px 32px; text-align: center; background: #fff6e0; border: 3px solid #ecd9a8; border-radius: 22px; }
+      svg { width: 132px; height: auto; }
+      h1 { margin: 12px 0 8px; font-size: 30px; line-height: 1.1; }
+      p { margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: #6b5646; }
+      a.go { display: inline-block; padding: 11px 22px; font-weight: 800; font-size: 16px; color: #4b3a2e; text-decoration: none; background: #f6b93b; border: 2px solid #4b3a2e; border-radius: 999px; box-shadow: 0 3px 0 #4b3a2e; }
+      a.go:hover { background: #ffca55; }
+      a.go:focus-visible { outline: 3px solid #a3401f; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="-60 -66 120 132" role="img" aria-label="A striped road barrier with warning lamps, a traffic cone and a hard hat">
+        <polygon points="0,-62 53.7,-31 53.7,31 0,62 -53.7,31 -53.7,-31" fill="#f5e6b8" />
+        <polygon points="0,-54 46.8,-27 46.8,27 0,54 -46.8,27 -46.8,-27" fill="#94a6d6" stroke="#5a4334" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+        <g stroke="#5a4334" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <line x1="-22" y1="4" x2="-22" y2="24" stroke-width="2.6" />
+          <line x1="22" y1="4" x2="22" y2="24" stroke-width="2.6" />
+          <rect x="-30" y="-6" width="60" height="13" rx="2.5" fill="#fff" />
+          <rect x="-30" y="11" width="60" height="6" rx="2" fill="#fff" />
+        </g>
+        <clipPath id="board"><rect x="-29" y="-5" width="58" height="11" rx="1.5" /></clipPath>
+        <g clip-path="url(#board)" fill="#e4572e">
+          <polygon points="-30,7 -22,-7 -13,-7 -21,7" /><polygon points="-12,7 -4,-7 5,-7 -3,7" /><polygon points="6,7 14,-7 23,-7 15,7" /><polygon points="24,7 32,-7 41,-7 33,7" />
+        </g>
+        <rect x="-30" y="-6" width="60" height="13" rx="2.5" fill="none" stroke="#5a4334" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+        <circle cx="-22" cy="-10" r="3.2" fill="#f6c445" stroke="#5a4334" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+        <circle cx="22" cy="-10" r="3.2" fill="#f6c445" stroke="#5a4334" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+        <g stroke="#5a4334" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <polygon points="-36,30 -31,12 -27,12 -22,30" fill="#f08a4b" />
+          <rect x="-39" y="29" width="20" height="4" rx="1.5" fill="#f08a4b" />
+          <path d="M-33.4 20.5h9" stroke="#fff" stroke-width="2.6" />
+          <path d="M-6 -20a12 11 0 0 1 24 0Z" fill="#f6c445" />
+          <rect x="-9" y="-21" width="30" height="4" rx="2" fill="#f6c445" />
+          <path d="M6 -31v10" stroke-width="1.6" />
+        </g>
+      </svg>
+      <h1>The town is closed for repairs</h1>
+      <p>Something went wrong on our side while fetching the map. It usually sorts itself out within a minute.</p>
+      <a class="go" href="/">Try again</a>
+    </main>
+  </body>
+</html>

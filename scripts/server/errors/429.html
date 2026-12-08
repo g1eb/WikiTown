@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fff6e0" />
+    <title>Rush hour · WikiTown</title>
+    <!-- Shown when a visitor sends requests faster than the per-visitor limit (HTTP 429).
+         Served by nginx itself, so everything is inline: no scripts, fonts or images to fetch. -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='15,0 28,7.5 28,22.5 15,30 2,22.5 2,7.5' fill='%23f08a6b'/%3E%3C/svg%3E" />
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body { display: grid; place-items: center; background: #7fcbd3; color: #4b3a2e; font-family: Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      main { box-sizing: border-box; width: min(92vw, 440px); padding: 28px 28px 32px; text-align: center; background: #fff6e0; border: 3px solid #ecd9a8; border-radius: 22px; }
+      svg { width: 132px; height: auto; }
+      h1 { margin: 12px 0 8px; font-size: 30px; line-height: 1.1; }
+      p { margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: #6b5646; }
+      a.go { display: inline-block; padding: 11px 22px; font-weight: 800; font-size: 16px; color: #4b3a2e; text-decoration: none; background: #f6b93b; border: 2px solid #4b3a2e; border-radius: 999px; box-shadow: 0 3px 0 #4b3a2e; }
+      a.go:hover { background: #ffca55; }
+      a.go:focus-visible { outline: 3px solid #a3401f; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="-60 -66 120 132" role="img" aria-label="Three little cars queueing at a red traffic light">
+        <polygon points="0,-62 53.7,-31 53.7,31 0,62 -53.7,31 -53.7,-31" fill="#f5e6b8" />
+        <polygon points="0,-54 46.8,-27 46.8,27 0,54 -46.8,27 -46.8,-27" fill="#f7c24b" stroke="#5a4334" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+        <clipPath id="tile"><polygon points="0,-53 45.9,-26.5 45.9,26.5 0,53 -45.9,26.5 -45.9,-26.5" /></clipPath>
+        <g clip-path="url(#tile)">
+          <rect x="-60" y="-2" width="120" height="26" fill="#737b8c" />
+          <path d="M-52 11H52" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 5" />
+        </g>
+        <g stroke="#5a4334" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="translate(-27 6)"><rect x="-11" y="-5" width="22" height="9" rx="3.5" fill="#e4572e"/><rect x="-6" y="-11" width="12" height="7" rx="2.5" fill="#e4572e"/><rect x="-4" y="-9.4" width="8" height="4" rx="1" fill="#dff3fb" stroke-width="1.2"/><circle cx="-6" cy="4.5" r="2.8" fill="#4b3a2e"/><circle cx="6" cy="4.5" r="2.8" fill="#4b3a2e"/></g>
+          <g transform="translate(-2 6)"><rect x="-11" y="-5" width="22" height="9" rx="3.5" fill="#3f7fd8"/><rect x="-6" y="-11" width="12" height="7" rx="2.5" fill="#3f7fd8"/><rect x="-4" y="-9.4" width="8" height="4" rx="1" fill="#dff3fb" stroke-width="1.2"/><circle cx="-6" cy="4.5" r="2.8" fill="#4b3a2e"/><circle cx="6" cy="4.5" r="2.8" fill="#4b3a2e"/></g>
+          <g transform="translate(23 6)"><rect x="-11" y="-5" width="22" height="9" rx="3.5" fill="#7bc86c"/><rect x="-6" y="-11" width="12" height="7" rx="2.5" fill="#7bc86c"/><rect x="-4" y="-9.4" width="8" height="4" rx="1" fill="#dff3fb" stroke-width="1.2"/><circle cx="-6" cy="4.5" r="2.8" fill="#4b3a2e"/><circle cx="6" cy="4.5" r="2.8" fill="#4b3a2e"/></g>
+          <line x1="33" y1="-3" x2="33" y2="-22" stroke-width="2.4" />
+          <rect x="27.5" y="-41" width="11" height="21" rx="4" fill="#4b3a2e" />
+        </g>
+        <circle cx="33" cy="-36" r="2.7" fill="#ff5a4a" />
+        <circle cx="33" cy="-30.5" r="2.7" fill="#6b5646" />
+        <circle cx="33" cy="-25" r="2.7" fill="#6b5646" />
+        <g fill="none" stroke="#5a4334" stroke-width="1.6" stroke-linecap="round">
+          <path d="M-33 -22q3 -4 6 0" /><path d="M-22 -29q3 -4 6 0" /><path d="M-9 -22q3 -4 6 0" />
+        </g>
+      </svg>
+      <h1>Rush hour in WikiTown</h1>
+      <p>You&rsquo;re moving through town faster than the streets can carry. Wait a few seconds for the light to change, then carry on.</p>
+      <a class="go" href="/">Try again</a>
+    </main>
+  </body>
+</html>

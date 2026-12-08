@@ -62,7 +62,7 @@ export const TILES = [
   T('amusement', 'Amusement Park', 'health', 1, 3, 'Amusement parks', 'Amusement park', 'Screams from the roller coaster and sugar on a stick.'),
   T('pool', 'Swimming Pool', 'health', -1, 2, 'Swimming pools', 'Swimming pool', 'Lanes, lengths and the smell of chlorine.'),
   T('park', 'Park', 'health', -1, 3, 'Parks', 'Park', 'Benches, fountains and a patch of green to breathe in.'),
-  T('dogpark', 'Dog Park', 'health', -2, 4, 'Dogs', 'Dog park', 'Off the lead at last: sticks, sniffs and new friends.'),
+  T('dogpark', 'Dog Park', 'nature', -2, 4, 'Dogs', 'Dog park', 'Off the lead at last: sticks, sniffs and new friends.'),
   T('station', 'Train Station', 'industry', 3, 1, 'Railway stations', 'Train station', 'Platforms, timetables and the romance of departures.'),
   T('factory', 'Factory', 'industry', 5, -3, 'Manufacturing plants', 'Factory', 'Assembly lines and the machines that made the modern world.'),
   T('mine', 'Mine', 'industry', 6, -3, 'Mining', 'Mining', 'A hill turned inside out, one step at a time, by very large yellow machines.'),

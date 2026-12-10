@@ -267,6 +267,23 @@ export class MapController {
           .to(n, { y: 0, duration: 4, ease: 'power2.out' })
           .call(burn(false)));
       }
+      else if (kind === 'beam') {
+        // A lighthouse beam going round, seen from the side: it narrows to nothing
+        // as it swings towards the viewer, widens out on the other side, and
+        // narrows again as it passes behind, where it is dimmer. data-beam is the
+        // seconds per turn. A [data-flash] in the same tile flares at the moment
+        // the beam points straight at the viewer.
+        const turn = Number(n.getAttribute('data-beam'));
+        const ray = n.firstElementChild;
+        const flash = n.closest('[data-tile]')?.querySelector('[data-flash]');
+        const tl = gsap.timeline({ repeat: -1 })
+          .fromTo(ray, { scaleX: 1, transformOrigin: '0% 50%' }, { scaleX: -1, transformOrigin: '0% 50%', duration: turn / 2, ease: 'sine.inOut' })
+          .to(ray, { scaleX: 1, duration: turn / 2, ease: 'sine.inOut' })
+          .to(ray, { opacity: 0.3, duration: 0.3 }, turn / 2)
+          .to(ray, { opacity: 0.75, duration: 0.3 }, turn - 0.3);
+        if (flash) tl.fromTo(flash, { opacity: 0 }, { opacity: 0.9, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, turn / 4 - 0.3);
+        add(tl);
+      }
       else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
       else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
       else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));

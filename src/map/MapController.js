@@ -183,14 +183,20 @@ export class MapController {
           .to(n, { keyframes: [top, { x: 0, y: 0, duration: 1.2, ease: 'sine.in' }] }, '+=1.6'));
       }
       else if (kind === 'leap') {
-        // Starts at the top of a jump: dive nose-first below the waterline, stay
-        // under, then leap back up. data-leap is how far down to go.
-        const depth = Number(n.getAttribute('data-leap'));
+        // Drawn at the top of its jump, clear of the water. From there it arcs
+        // on to the right and dives nose-first, stays under, then leaps up again
+        // from the left. data-leap: how far sideways each half of the arc goes,
+        // and how far down the dive goes.
+        const [dx, depth] = n.getAttribute('data-leap').split(' ').map(Number);
         gsap.set(n, { transformOrigin: '50% 50%' });
-        add(gsap.timeline({ repeat: -1, delay: 0.5 + R() * 2, repeatDelay: 0.6 })
-          .to(n, { y: depth, rotation: 30, duration: 0.7, ease: 'power2.in' })
-          .set(n, { rotation: -30 }, '+=1.3')
-          .to(n, { y: 0, rotation: 0, duration: 0.7, ease: 'power2.out' }));
+        add(gsap.timeline({ repeat: -1, delay: 0.5 + R() * 2, repeatDelay: 0.1 })
+          .to(n, { x: dx, duration: 0.8, ease: 'none' })
+          .to(n, { y: depth, duration: 0.8, ease: 'power2.in' }, '<')
+          .to(n, { rotation: 60, duration: 0.8, ease: 'sine.in' }, '<')
+          .set(n, { x: -dx, rotation: -60 }, '+=1.4')
+          .to(n, { x: 0, duration: 0.8, ease: 'none' })
+          .to(n, { y: 0, duration: 0.8, ease: 'power2.out' }, '<')
+          .to(n, { rotation: 0, duration: 0.8, ease: 'sine.out' }, '<'));
       }
       else if (kind === 'flyoff') {
         // A perched bird that flies away and returns from the other side.

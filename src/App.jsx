@@ -4,6 +4,7 @@ import PlaceSearch from './components/PlaceSearch.jsx';
 import ShareButton from './components/ShareButton.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import TownMap from './components/TownMap.jsx';
+import WikiPoints from './components/WikiPoints.jsx';
 import ZoomControls from './components/ZoomControls.jsx';
 import { NARROW_QUERY } from './config.js';
 import { TILES } from './data/tiles.js';
@@ -52,6 +53,7 @@ export default function App() {
           <div className="brand-hex" />
           <h1>WikiTown</h1>
         </div>
+        <WikiPoints />
         <PlaceSearch narrow={narrow} onPick={select} />
         <ShareButton />
         <button className="btn-primary" onClick={surprise}>Surprise me</button>

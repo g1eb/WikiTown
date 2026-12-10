@@ -63,6 +63,21 @@ a:hover { color: var(--link-hover); }
 .btn-close { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid var(--paper-line); background: #fff; color: var(--ink); font: 800 18px var(--body); cursor: pointer; }
 .btn-close:hover { background: var(--highlight); }
 
+/* ---- WikiPoints: the score, tilted and extruded so it jumps out of the header */
+
+.wp { position: relative; flex: none; margin: -10px auto -14px 6px; transform: rotate(-5deg); z-index: 4; white-space: nowrap; user-select: none; }
+.wp-score { display: inline-flex; align-items: baseline; gap: 5px; }
+.wp-num, .wp-unit { font-family: 'Chewy', 'Marker Felt', var(--display); font-weight: 400; line-height: 1; -webkit-text-stroke: 3.5px var(--ink); paint-order: stroke fill; }
+.wp-num { font-size: 50px; letter-spacing: 2px; color: #ffc93c; text-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink), 5px 5px 0 var(--ink), 6px 6px 0 var(--ink); }
+.wp-unit { font-size: 28px; letter-spacing: 1.5px; -webkit-text-stroke-width: 3px; color: #f08a6b; text-shadow: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink); }
+
+/* Without room in the header, the score hangs just below it, over the map. */
+@media (max-width: 920px) {
+  .wp { position: absolute; left: 76px; top: calc(100% + 12px); margin: 0; }
+  .wp-num { font-size: 40px; }
+  .wp-unit { font-size: 23px; }
+}
+
 /* ---- Find a place (a round button on narrow screens that opens across the header) */
 
 .header { position: relative; }

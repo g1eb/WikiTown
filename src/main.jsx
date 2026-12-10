@@ -16,6 +16,8 @@ import '@fontsource/nunito/latin-700.css';
 import '@fontsource/nunito/latin-ext-700.css';
 import '@fontsource/nunito/latin-800.css';
 import '@fontsource/nunito/latin-ext-800.css';
+// The WikiPoints score has a marker face of its own.
+import '@fontsource/chewy/latin-400.css';
 import './styles.css';
 import App from './App.jsx';
 

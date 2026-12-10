@@ -75,6 +75,7 @@ export class MapController {
     s[f]('pointermove', this.move);
     s[f]('pointerup', this.up);
     s[f]('pointercancel', this.up);
+    s[f]('click', this.click);
     s[f]('wheel', this.wheel, { passive: false });
     s[f]('keydown', this.key);
     s[f]('focus', this.focus);
@@ -576,6 +577,7 @@ export class MapController {
     }
     const t = e.target.closest && e.target.closest('[data-tile]');
     this.drag = { x: e.clientX, y: e.clientY, fx: this.view.fx, fy: this.view.fy, moved: false, tile: t ? t.getAttribute('data-tile') : null };
+    this.tap = null;
     this.hideRing();
   };
 
@@ -612,6 +614,16 @@ export class MapController {
     if (!d) return;
     this.drag = null;
     this.svg.style.cursor = 'grab';
-    if (!d.moved && e.type === 'pointerup') this.select(d.tile);
+    if (!d.moved && e.type === 'pointerup') this.tap = { tile: d.tile };
+  };
+
+  // A tap selects on the click that follows it, not on pointerup. Selecting moves
+  // the tile to the end of its group so it draws on top, and moving an element
+  // between press and release makes the browser drop the click, which is the
+  // event the WikiPoints counter listens for.
+  click = () => {
+    const tap = this.tap;
+    this.tap = null;
+    if (tap) this.select(tap.tile);
   };
 }

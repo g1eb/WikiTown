@@ -251,6 +251,22 @@ export class MapController {
           .to(n, { x: dx, y: dy, duration: seconds, ease: 'steps(14)' })
           .to(n, { x: 0, y: 0, duration: seconds / 4, ease: 'sine.inOut' }, '+=1.5'));
       }
+      else if (kind === 'launch') {
+        // A rocket that rumbles, lifts off out of the tile, and later comes back
+        // down to land on its pad. data-launch: how far up it flies, seconds for
+        // the whole cycle, and seconds before the first launch.
+        const [height, cycle, start] = n.getAttribute('data-launch').split(' ').map(Number);
+        const flame = n.querySelector('[data-flame]');
+        const burn = (on) => () => flame && flame.setAttribute('opacity', on ? 1 : 0);
+        add(gsap.timeline({ repeat: -1, delay: start, repeatDelay: Math.max(1, cycle - 16.6) })
+          .call(burn(true))
+          .to(n, { x: 0.7, duration: 0.07, yoyo: true, repeat: 13, ease: 'none' })
+          .to(n, { y: -height, duration: 2.6, ease: 'power2.in' })
+          .call(burn(false))
+          .call(burn(true), null, '+=9')
+          .to(n, { y: 0, duration: 4, ease: 'power2.out' })
+          .call(burn(false)));
+      }
       else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
       else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
       else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));

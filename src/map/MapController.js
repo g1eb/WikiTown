@@ -215,8 +215,9 @@ export class MapController {
           .call(airborne(false)));
       }
       else if (kind === 'trip') {
-        // A parked vehicle that drives off to the right, stays away a while, and
-        // comes back in from the left. data-trip: how far to drive out, how far
+        // A parked vehicle or moored boat that drives off to the right, stays away
+        // a while, and comes back in from the left (negative distances reverse
+        // either leg, so it can also leave to the left or return the way it went). data-trip: how far to drive out, how far
         // back to return from, speed, seconds away, seconds for the whole cycle,
         // seconds before the first trip, and when its light flashes ("out" on
         // the way out only, "both" ways, or "none"). Vehicles given the same
@@ -227,8 +228,8 @@ export class MapController {
         const flash = lights && gsap.to(lights, { opacity: 0.1, duration: 0.2, yoyo: true, repeat: -1, ease: 'none', paused: true });
         if (flash) add(flash);
         const flashing = (on) => () => { if (!flash) return; if (on) flash.play(); else flash.pause(0); };
-        const leaving = (out / speed) * 1.3;
-        const returning = (back / speed) * 1.3;
+        const leaving = (Math.abs(out) / speed) * 1.3;
+        const returning = (Math.abs(back) / speed) * 1.3;
         add(gsap.timeline({ repeat: -1, delay: start, repeatDelay: Math.max(1, cycle - leaving - away - returning) })
           .call(flashing(parts[6] !== 'none'))
           .to(n, { x: out, duration: leaving, ease: 'power2.in' })

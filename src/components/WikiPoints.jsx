@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { createClicker } from 'clicker-js';
 
-// The score: one WikiPoint (WP) for every click or tap that lands on a tile.
+// The score: one WikiPoint (WP) for every click or tap that lands on a tile,
+// or every tile opened with Enter or the space bar.
 // clicker-js does the counting and keeps the total in this browser's
 // localStorage, so it survives a reload and never leaves the device.
 export default function WikiPoints() {
@@ -12,7 +13,9 @@ export default function WikiPoints() {
   const party = useRef(null);
 
   useEffect(() => {
-    const clicker = createClicker({ targets: { tile: '[data-tile]' }, storageKey: 'wikitown' });
+    // The map sends a click of its own when a tile is opened from the keyboard,
+    // so clicks made by script have to count too.
+    const clicker = createClicker({ targets: { tile: '[data-tile]' }, storageKey: 'wikitown', trustedOnly: false });
     setPoints(clicker.hits);
 
     // Jump up, bounce back down, throb for a couple of seconds, then settle.

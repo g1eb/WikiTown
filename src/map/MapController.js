@@ -549,6 +549,9 @@ export class MapController {
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       if (!this.kbLabel) this.setFocus(id);
+      // Confirming with the keyboard counts as a click on the tile, so it earns
+      // a WikiPoint the way a mouse click or a tap does. A held key scores once.
+      if (!e.repeat) this.el[id].o.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       this.select(id);
     } else {
       this.zoomKey(e);

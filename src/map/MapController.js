@@ -236,6 +236,14 @@ export class MapController {
         const [low, high] = n.getAttribute('data-lift').split(' ').map(Number);
         add(gsap.fromTo(n, { y: low }, { y: high, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: 1.4, delay: R() * 2 }));
       }
+      else if (kind === 'climb') {
+        // Climb in short moves to a spot dx,dy away, rest there, then slide back
+        // down: data-climb holds dx, dy and the seconds the climb takes.
+        const [dx, dy, seconds] = n.getAttribute('data-climb').split(' ').map(Number);
+        add(gsap.timeline({ repeat: -1, delay: R() * 2, repeatDelay: 1.5 })
+          .to(n, { x: dx, y: dy, duration: seconds, ease: 'steps(14)' })
+          .to(n, { x: 0, y: 0, duration: seconds / 4, ease: 'sine.inOut' }, '+=1.5'));
+      }
       else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
       else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
       else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));

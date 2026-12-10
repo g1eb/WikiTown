@@ -231,6 +231,11 @@ export class MapController {
           .to(n, { x: 0, duration: returning, ease: 'power2.out' })
           .call(flashing(false)));
       }
+      else if (kind === 'lift') {
+        // Rise and sink between two heights, resting at each: data-lift holds the low and high y.
+        const [low, high] = n.getAttribute('data-lift').split(' ').map(Number);
+        add(gsap.fromTo(n, { y: low }, { y: high, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: 1.4, delay: R() * 2 }));
+      }
       else if (kind === 'twinkle') add(gsap.to(n, { opacity: 0.25, duration: 0.7 + R(), ...yoyo }));
       else if (kind === 'sway') add(gsap.to(n, { scaleX: 0.7, transformOrigin: '0% 50%', duration: 0.8 + R() * 0.4, ...yoyo }));
       else if (kind === 'flicker') add(gsap.to(n, { scaleY: 0.7, scaleX: 0.85, transformOrigin: '50% 100%', duration: 0.25 + R() * 0.2, ...yoyo }));
